@@ -6,14 +6,33 @@
 <title>AnyTech remote control</title>
 <meta name="description" content="Free app for Android and Windows. Use your laptop from your phone, or your phone from your laptop.">
 <link rel="icon" href="icon.png">
+<script>
+  // Before anything is drawn, so the page doesn't flash: the look chosen last time (or the device's), and online or preview.
+  {
+    const root = document.documentElement;
+    let saved = null;
+    try { saved = localStorage.getItem('anytech-look'); } catch { /* private window */ }
+    if (saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) root.classList.add('night');
+    if (location.protocol !== 'file:') root.classList.add('online');
+  }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap">
 <style>
-  :root { color-scheme: light; --blue: #2d9cdb; --ink: #0c1a24; --sun: #ffcf4a; --soft: #4c5d69; --mist: #eaf5fc; }
+  :root {
+    color-scheme: light; --blue: #2d9cdb; --ink: #0c1a24; --sun: #ffcf4a;
+    --page: #fff; --text: #0c1a24; --soft: #4c5d69; --mist: #eaf5fc; --line: #c5e2f3;
+    --top: #2d9cdb; --top-text: #0c1a24; --floor: #1c78ae; --card: #fff; --card-line: #d7e6ef; --strong: #0c1a24; --strong-text: #fff;
+  }
+  :root.night {
+    color-scheme: dark;
+    --page: #0b151c; --text: #e6eff5; --soft: #9fb3c1; --mist: #122330; --line: #24404f;
+    --top: #0f2433; --top-text: #fff; --floor: #081118; --card: #15232e; --card-line: #2a4252; --strong: #2d9cdb; --strong-text: #0c1a24;
+  }
   * { box-sizing: border-box; min-width: 0; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.55 Onest, "Segoe UI", Roboto, sans-serif; overflow-x: clip; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 17px/1.55 Onest, "Segoe UI", Roboto, sans-serif; overflow-x: clip; transition: background .25s, color .25s; }
   h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
   ol, ul { list-style: none; }
   h1, h2 { font-weight: 800; line-height: 1.05; letter-spacing: -.025em; text-wrap: balance; }
@@ -21,16 +40,43 @@
   h2 { font-size: clamp(32px, 3.6vw, 48px); }
   h3 { font-size: 20px; font-weight: 800; line-height: 1.25; }
   a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
   .band { padding: clamp(56px, 7vw, 108px) max(20px, (100% - 1240px) / 2); }
 
-  .top { background: var(--blue); padding-block: 0; overflow: clip; }
-  header { display: flex; align-items: center; gap: 12px; padding: 22px 0; }
-  header img { width: 44px; height: 44px; border-radius: 12px; }
-  header b { font-size: 21px; font-weight: 800; }
-  nav { margin-left: auto; display: flex; align-items: center; gap: 28px; font-weight: 600; }
-  nav a { text-decoration: none; padding: 10px 0; }
+  .top { background: var(--top); color: var(--top-text); padding-block: 0; position: relative; z-index: 2; overflow-x: clip; transition: background .25s, color .25s; }
+  header { display: flex; align-items: center; gap: 12px; padding: 22px 0; position: relative; }
+  header > img { width: 44px; height: 44px; border-radius: 12px; }
+  header > b { font-size: 21px; font-weight: 800; }
+  nav { margin-left: auto; display: flex; align-items: center; gap: 26px; font-weight: 600; }
+  nav a, .menu-open { text-decoration: none; padding: 10px 0; }
   nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  nav .outline { border: 2px solid currentColor; border-radius: 14px; padding: 8px 16px; }
+  nav .outline:hover { text-decoration: none; background: color-mix(in srgb, currentColor 12%, transparent); }
+
+  /* Light / dark switch */
+  .theme { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; color: inherit; font: inherit; font-weight: 600; cursor: pointer; padding: 6px 0; }
+  .theme .track { width: 50px; height: 28px; border-radius: 14px; background: #0c1a2459; position: relative; transition: background .25s; flex: none; }
+  .theme .knob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; display: grid; place-items: center; transition: transform .25s; box-shadow: 0 2px 6px #0004; }
+  .theme .knob svg { width: 14px; height: 14px; }
+  .theme[aria-checked="true"] .track { background: var(--blue); }
+  .theme[aria-checked="true"] .knob { transform: translateX(22px); }
+  .theme .moon { display: none; }
+  .theme[aria-checked="true"] .moon { display: block; }
+  .theme[aria-checked="true"] .sun { display: none; }
+
+  /* The big menu */
+  .menu .feature .button { justify-content: center; text-align: center; min-height: 54px; }
+  .menu-open { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; color: inherit; font: inherit; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; }
+  .menu-open svg { width: 12px; height: 12px; transition: transform .2s; }
+  .menu-open[aria-expanded="true"] { border-bottom-color: currentColor; }
+  .menu-open[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .menu { position: absolute; top: 100%; left: 0; right: 0; z-index: 10; background: var(--card); color: var(--text); border: 1px solid var(--card-line); border-radius: 22px; box-shadow: 0 30px 60px -20px #0c1a2466; padding: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .18s, transform .18s, visibility 0s .18s; }
+  .menu.open { opacity: 1; visibility: visible; transform: none; transition: opacity .18s, transform .18s; }
+  .menu h3 { font-size: 15px; color: var(--blue); padding-bottom: 12px; margin-bottom: 10px; border-bottom: 1px solid var(--card-line); }
+  .menu a { display: block; text-decoration: none; padding: 7px 0; font-weight: 400; }
+  .menu a:hover { color: var(--blue); text-decoration: none; }
+  .menu .feature { background: var(--mist); border-radius: 16px; padding: 18px; display: grid; align-content: start; gap: 8px; }
+  .menu .feature p { color: var(--soft); font-size: 15px; font-weight: 400; }
   .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
   .hero > div { padding: 24px 0 72px; }
   .hero p { font-size: clamp(18px, 1.5vw, 21px); margin: 22px 0 32px; max-width: 30em; }
@@ -38,7 +84,9 @@
   .button { display: inline-grid; align-content: center; min-height: 64px; padding: 10px 24px; border-radius: 18px; background: #fff; color: var(--ink); font-weight: 600; font-size: 18px; line-height: 1.25; text-decoration: none; transition: transform .15s; }
   .button:hover { transform: translateY(-2px); }
   .button small { font-weight: 400; font-size: 14px; }
-  .dark { background: var(--ink); color: #fff; }
+  .dark { background: var(--strong); color: var(--strong-text); }
+  .top .button.dark { background: var(--ink); color: #fff; }
+  :root.night .top .button.dark { background: var(--blue); color: var(--ink); }
   .stage { display: block; overflow: visible; width: 100%; height: auto; align-self: end; touch-action: pan-y; cursor: none; }
   .stage text { font-family: inherit; }
 
@@ -58,10 +106,11 @@
 
   .uses { background: var(--mist); }
   .uses ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; margin-top: 40px; }
-  .uses li { padding: 24px 0; border-top: 2px solid #c5e2f3; }
+  .uses li { padding: 24px 0; border-top: 2px solid var(--line); }
   .uses p { color: var(--soft); margin-top: 4px; }
 
   .safe { background: var(--ink); color: #fff; }
+  :root.night .safe { background: #050b10; }
   .bar { display: flex; align-items: center; gap: 18px; width: fit-content; margin: 0 auto clamp(40px, 5vw, 64px); background: #fff; color: var(--ink); border-radius: 20px; padding: 14px 14px 14px 26px; font-size: clamp(17px, 2vw, 24px); font-weight: 600; }
   .bar i { font-style: normal; background: #d93a2b; color: #fff; border-radius: 12px; padding: 10px 22px; }
   .safe h2 { text-align: center; }
@@ -69,14 +118,33 @@
   .safe p { color: #b7c8d3; margin-top: 8px; }
   .safe h3 { color: var(--sun); }
 
-  .tip { background: var(--sun); }
+  .tip { background: var(--sun); color: var(--ink); }
+  :root.night .tip { background: #e6b53c; }
   .tip > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
   .tip p { font-size: 19px; margin-top: 14px; max-width: 34em; }
 
-  .get { background: var(--blue); text-align: center; }
-  .get .buttons { justify-content: center; margin-top: 32px; }
-  .get .button { text-align: left; }
-  footer { background: var(--blue); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; }
+  .tip .button.dark { background: var(--ink); color: #fff; }
+  /* Tips aren't set up yet: online the tip button and link stay away. */
+  .online [data-tip] { display: none !important; }
+  .online [data-no-tip][hidden] { display: block; }
+
+  /* Downloads: one tile for each device AnyTech is made for */
+  .get { background: var(--top); color: var(--top-text); text-align: center; transition: background .25s, color .25s; }
+  .get > p { margin: 14px auto 0; max-width: 34em; font-size: 19px; }
+  .devices { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+  .device { width: 150px; display: grid; justify-items: center; gap: 12px; padding: 24px 12px 18px; border-radius: 22px; border: 2px solid transparent; background: color-mix(in srgb, currentColor 8%, transparent); color: inherit; font: inherit; font-weight: 600; cursor: pointer; transition: transform .15s, border-color .15s, background .15s; }
+  .device:hover { transform: translateY(-3px); }
+  .device svg { width: 56px; height: 56px; opacity: .65; transition: opacity .15s; }
+  .device[aria-selected="true"] { border-color: currentColor; background: color-mix(in srgb, currentColor 14%, transparent); }
+  .device[aria-selected="true"] svg { opacity: 1; }
+  .card { max-width: 640px; margin: 28px auto 0; background: var(--card); color: var(--text); border-radius: 26px; padding: 30px; display: grid; gap: 18px; justify-items: center; box-shadow: 0 24px 50px -24px #0c1a2480; }
+  .card .button { min-width: 280px; text-align: center; }
+  .card .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; color: var(--soft); font-size: 15px; }
+  .card .how { color: var(--soft); font-size: 15px; max-width: 34em; }
+  .card .how b { color: var(--text); }
+  .get .later { margin-top: 22px; font-size: 15px; opacity: .85; }
+
+  footer { background: var(--top); color: var(--top-text); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; transition: background .25s, color .25s; }
   footer.band { padding-block: 0 32px; }
   #note { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 40px); background: var(--ink); color: #fff; border: 2px solid #fff; border-radius: 14px; padding: 12px 18px; font-size: 15px; }
 
@@ -86,10 +154,19 @@
     .steps, .safe ul, .uses ul { grid-template-columns: minmax(0, 1fr); }
     .steps { gap: 40px; }
     .safe ul { gap: 28px; }
-    nav a:not(:last-child) { display: none; }
-    .hero .button, .get .button { flex: 1 1 220px; }
+    nav { gap: 16px; }
+    nav > a:not(.outline) { display: none; }
+    .theme > span:last-child { display: none; }
+    .menu { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 22px; max-height: 75vh; overflow-y: auto; }
+    .hero .button { flex: 1 1 220px; }
+    .device { width: 132px; }
+    .card .button { min-width: 0; width: 100%; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
+  @media (max-width: 520px) {
+    header > b, nav > a.outline { display: none; }
+    .menu { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, .button { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -97,7 +174,26 @@
 <div class="band top">
   <header>
     <img src="icon.png" alt=""><b>AnyTech</b>
-    <nav><a href="#how">How it works</a><a href="#safe">Safety</a></nav>
+    <nav>
+      <button class="menu-open" type="button" aria-expanded="false" aria-controls="menu">Why AnyTech<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a href="#how">How it works</a><a href="#safe">Safety</a><a href="#tip" data-tip>Give a tip</a>
+      <a class="outline" href="#download">Downloads</a>
+      <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark look">
+        <span class="track"><span class="knob">
+          <svg class="sun" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="3" fill="#f2a81d"/><path d="M7 .8v1.6M7 11.6v1.6M.8 7h1.6M11.6 7h1.6M2.6 2.6l1.1 1.1M10.3 10.3l1.1 1.1M2.6 11.4l1.1-1.1M10.3 3.7l1.1-1.1" stroke="#f2a81d" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <svg class="moon" viewBox="0 0 14 14" aria-hidden="true"><path d="M11.5 9.2A5 5 0 0 1 4.8 2.5a5 5 0 1 0 6.7 6.7z" fill="#0c1a24"/></svg>
+        </span></span><span>Dark</span>
+      </button>
+    </nav>
+    <div class="menu" id="menu">
+      <div><h3>Benefits</h3>
+        <a href="#tip">Free, with nothing locked</a><a href="#how">No account to make</a><a href="#safe">You're always asked first</a><a href="#safe">Encrypted all the way</a></div>
+      <div><h3>Features</h3>
+        <a href="#how">See and control the screen</a><a href="#uses">Type with a real keyboard</a><a href="#uses">Copy and paste across</a><a href="#uses">From another Wi-Fi too</a><a href="#uses">Fast, Normal or Sharp</a></div>
+      <div><h3>By need</h3>
+        <a href="#uses">Answer messages from your laptop</a><a href="#uses">Use your laptop from the sofa</a><a href="#uses">Help someone far away</a><a href="#safe">Stop at any moment</a></div>
+      <div class="feature"><h3>Get AnyTech</h3><p>Free on Android and Windows. Put it on both devices.</p><a class="button dark" href="#download">See downloads</a></div>
+    </div>
   </header>
   <div class="hero">
     <div>
@@ -137,7 +233,7 @@
         <path id="arrow" d="M0 0v25l6-5.500 4.200 9.500 5-2.200-4.200-9.300 8-.5z" fill="#fff" stroke="#0c1a24" stroke-width="2" stroke-linejoin="round"/>
       </defs>
 
-      <ellipse cx="350" cy="492" rx="352" ry="20" fill="#1c78ae"/>
+      <ellipse cx="350" cy="492" rx="352" ry="20" style="fill: var(--floor)"/>
       <rect x="34" y="24" width="612" height="408" rx="24" fill="#14222c"/>
       <rect x="36" y="26" width="608" height="404" rx="22" fill="none" stroke="#48606f" stroke-width="2"/>
       <circle cx="340" cy="38" r="3" fill="#48606f"/>
@@ -178,13 +274,15 @@
     </ol>
   </section>
 
-  <section class="band uses">
+  <section class="band uses" id="uses">
     <h2>What you can do with it</h2>
     <ul>
       <li><h3>Type on your phone with a real keyboard</h3><p>Open the phone on your laptop and answer messages at full speed, in English or Arabic.</p></li>
       <li><h3>Use your laptop from the sofa</h3><p>Your finger moves the mouse. Pinch to zoom in on small text.</p></li>
       <li><h3>Move copied text across</h3><p>Copy on one device and paste on the other.</p></li>
       <li><h3>Keep going on slow internet</h3><p>Choose Fast, Normal or Sharp, whichever suits your connection.</p></li>
+      <li><h3>Help someone far away</h3><p>They press Accept, and you see their screen from home, even on another Wi-Fi.</p></li>
+      <li><h3>From another Wi-Fi too</h3><p>Type the nine numbers from anywhere with internet. Same Wi-Fi is fastest.</p></li>
     </ul>
   </section>
 
@@ -198,19 +296,28 @@
     </ul>
   </section>
 
-  <section class="band tip">
+  <section class="band tip" id="tip">
     <div>
-      <div><h2>Free, and it stays free</h2><p>Every feature is included, with no account and no ads.</p></div>
-
+      <div><h2>Free, and it stays free</h2><p data-tip>If AnyTech helped you, you can give any amount you like. You get the same app either way.</p><p data-no-tip hidden>Every feature is included, with no account and no ads.</p></div>
+      <a class="button dark" href="#" data-tip data-soon>Give a tip</a>
     </div>
   </section>
 
-  <section class="band get">
-    <h2>Put it on both devices</h2>
-    <div class="buttons">
-      <a class="button dark" data-get="android" download>Get it for Android<small>Android 9 or newer</small></a>
-      <a class="button" data-get="windows" download>Get it for Windows<small>Windows 10 or 11</small></a>
+  <section class="band get" id="download">
+    <h2>Download AnyTech</h2>
+    <p>Free for every device it's made for. Put it on both.</p>
+    <div class="devices" role="tablist" aria-label="Device">
+      <button class="device" type="button" role="tab" id="tab-windows" aria-controls="card" aria-selected="true" data-device="windows">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 11.5 24 9v17H6zM27 8.6 50 5.5V26H27zM6 29h18v17L6 43.5zM27 29h23v20.5L27 46.4z" fill="currentColor"/></svg>Windows</button>
+      <button class="device" type="button" role="tab" id="tab-android" aria-controls="card" aria-selected="false" data-device="android">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M12 30a16 16 0 0 1 32 0z" fill="currentColor"/><path d="m16 15-4-6m28 6 4-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="21.500" cy="22.500" r="2.200" style="fill: var(--top)"/><circle cx="34.500" cy="22.500" r="2.200" style="fill: var(--top)"/><rect x="12" y="33" width="32" height="14" rx="4" fill="currentColor" opacity=".55"/></svg>Android</button>
     </div>
+    <div class="card" id="card" role="tabpanel" aria-labelledby="tab-windows">
+      <a class="button dark" data-get="windows" download>Download for Windows</a>
+      <div class="facts"><span data-fact="version"></span><span data-fact="size"></span><span data-fact="needs"></span></div>
+      <p class="how" data-fact="how"></p>
+    </div>
+    <p class="later">Mac, iPhone and Linux: not yet.</p>
   </section>
 </main>
 <footer class="band"><span>AnyTech by GHCcreation</span><a href="#">Back to top</a></footer>
@@ -228,9 +335,83 @@
     if (over) place(over.x, over.y);
   });
 
-  // Where the two downloads are. For now the files on this laptop; when the site goes online, the public ones.
-  const files = { android: 'https://github.com/anytech-app/anytech-app.github.io/releases/latest/download/AnyTech.apk', windows: 'https://github.com/anytech-app/anytech-app.github.io/releases/latest/download/AnyTech-Windows.exe' };
-  document.querySelectorAll('[data-get]').forEach((a) => { a.href = files[a.dataset.get]; });
+  const root = document.documentElement;
+
+  // Light / dark switch, remembered for next time.
+  const theme = document.querySelector('.theme');
+  const showLook = () => theme.setAttribute('aria-checked', String(root.classList.contains('night')));
+  showLook();
+  theme.addEventListener('click', () => {
+    root.classList.toggle('night');
+    showLook();
+    try { localStorage.setItem('anytech-look', root.classList.contains('night') ? 'dark' : 'light'); } catch { /* private window */ }
+  });
+
+  // The big "Why AnyTech" menu: opens on hover with a mouse, on tap or click, and with the keyboard.
+  const opener = document.querySelector('.menu-open');
+  const menu = document.getElementById('menu');
+  let shut;
+  const setMenu = (open) => {
+    clearTimeout(shut);
+    menu.classList.toggle('open', open);
+    opener.setAttribute('aria-expanded', String(open));
+  };
+  let hovered = -1e9;
+  // A click right after the mouse opened it would shut it again at once: keep it open then.
+  opener.addEventListener('click', () => { if (performance.now() - hovered > 700) setMenu(!menu.classList.contains('open')); });
+  const mouse = (e) => e.pointerType === 'mouse';
+  [opener, menu].forEach((el) => {
+    el.addEventListener('pointerenter', (e) => { if (mouse(e)) { if (!menu.classList.contains('open')) hovered = performance.now(); setMenu(true); } });
+    el.addEventListener('pointerleave', (e) => { if (mouse(e)) shut = setTimeout(() => setMenu(false), 250); });
+  });
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.menu, .menu-open')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); opener.focus(); } });
+
+  // The downloads. On this laptop (preview) the files in "App updates"; online the newest release on GitHub.
+  const online = root.classList.contains('online');
+  const release = 'https://github.com/anytech-app/anytech-app.github.io/releases/latest/download/';
+  const apps = {
+    windows: {
+      file: online ? `${release}AnyTech-Windows.exe` : '../App updates/AnyTech-Laptop-1.2.exe',
+      label: 'Download for Windows', version: 'Version 1.2', size: '108 MB', needs: 'Windows 10 or 11',
+      how: '<b>Windows may say "unknown publisher".</b> Press More info, then Run anyway. The first time, allow it on private networks.',
+    },
+    android: {
+      file: online ? `${release}AnyTech.apk` : '../App updates/AnyTech-1.2.apk',
+      label: 'Download for Android', version: 'Version 1.2', size: '30 MB', needs: 'Android 9 or newer',
+      how: '<b>Open the file when it has downloaded.</b> If Android asks, allow installing apps from your browser.',
+    },
+  };
+  document.querySelectorAll('[data-get]').forEach((a) => { a.href = apps[a.dataset.get].file; });
+
+  const tabs = [...document.querySelectorAll('.device')];
+  const card = document.getElementById('card');
+  const pickDevice = (name, focus) => {
+    const app = apps[name];
+    tabs.forEach((t) => {
+      const on = t.dataset.device === name;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    card.setAttribute('aria-labelledby', `tab-${name}`);
+    const get = card.querySelector('[data-get]');
+    get.dataset.get = name;
+    get.href = app.file;
+    get.textContent = app.label;
+    ['version', 'size', 'needs'].forEach((k) => { card.querySelector(`[data-fact="${k}"]`).textContent = app[k]; });
+    card.querySelector('[data-fact="how"]').innerHTML = app.how;
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pickDevice(t.dataset.device));
+    t.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (step) pickDevice(tabs[(i + step + tabs.length) % tabs.length].dataset.device, true);
+    });
+  });
+  // Start with the device the person is on.
+  pickDevice(/Android/i.test(navigator.userAgent) ? 'android' : 'windows');
 
   // Preview only: the real tip link go into the href of each button, then this part can go.
   const note = document.getElementById('note');
