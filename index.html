@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AnyTech remote control</title>
+<title>ScreenReach remote control</title>
 <meta name="description" content="Free app for Android and Windows. Use your laptop from your phone, or your phone from your laptop.">
 <link rel="icon" href="icon.png">
 <script>
@@ -128,7 +128,7 @@
   .online [data-tip] { display: none !important; }
   .online [data-no-tip][hidden] { display: block; }
 
-  /* Downloads: one tile for each device AnyTech is made for */
+  /* Downloads: one tile for each device ScreenReach is made for */
   .get { background: var(--top); color: var(--top-text); text-align: center; transition: background .25s, color .25s; }
   .get > p { margin: 14px auto 0; max-width: 34em; font-size: 19px; }
   .devices { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
@@ -173,9 +173,9 @@
 
 <div class="band top">
   <header>
-    <img src="icon.png" alt=""><b>AnyTech</b>
+    <img src="icon.png" alt=""><b>ScreenReach</b>
     <nav>
-      <button class="menu-open" type="button" aria-expanded="false" aria-controls="menu">Why AnyTech<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="menu-open" type="button" aria-expanded="false" aria-controls="menu">Why ScreenReach<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <a href="#how">How it works</a><a href="#safe">Safety</a><a href="#tip" data-tip>Give a tip</a>
       <a class="outline" href="#download">Downloads</a>
       <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark look">
@@ -192,7 +192,7 @@
         <a href="#how">See and control the screen</a><a href="#uses">Type with a real keyboard</a><a href="#uses">Copy and paste across</a><a href="#uses">From another Wi-Fi too</a><a href="#uses">Chat while you share</a><a href="#uses">Fast, Normal or Sharp</a></div>
       <div><h3>By need</h3>
         <a href="#uses">Show your phone on the laptop</a><a href="#uses">Use your laptop from the sofa</a><a href="#uses">Help someone far away</a><a href="#safe">Stop at any moment</a></div>
-      <div class="feature"><h3>Get AnyTech</h3><p>Free on Android and Windows. Put it on both devices.</p><a class="button dark" href="#download">See downloads</a></div>
+      <div class="feature"><h3>Get ScreenReach</h3><p>Free on Android and Windows. Put it on both devices.</p><a class="button dark" href="#download">See downloads</a></div>
     </div>
   </header>
   <div class="hero">
@@ -299,13 +299,13 @@
 
   <section class="band tip" id="tip">
     <div>
-      <div><h2>Free, and it stays free</h2><p data-tip>If AnyTech helped you, you can give any amount you like. You get the same app either way.</p><p data-no-tip hidden>Every feature is included, with no account and no ads.</p></div>
+      <div><h2>Free, and it stays free</h2><p data-tip>If ScreenReach helped you, you can give any amount you like. You get the same app either way.</p><p data-no-tip hidden>Every feature is included, with no account and no ads.</p></div>
       <a class="button dark" href="#" data-tip data-soon>Give a tip</a>
     </div>
   </section>
 
   <section class="band get" id="download">
-    <h2>Download AnyTech</h2>
+    <h2>Download ScreenReach</h2>
     <p>Free for every device it's made for. Put it on both.</p>
     <div class="devices" role="tablist" aria-label="Device">
       <button class="device" type="button" role="tab" id="tab-windows" aria-controls="card" aria-selected="true" data-device="windows">
@@ -321,7 +321,7 @@
     <p class="later">Mac, iPhone and Linux: not yet.</p>
   </section>
 </main>
-<footer class="band"><span>AnyTech by GHCcreation</span><a href="#">Back to top</a></footer>
+<footer class="band"><span>ScreenReach by GHCcreation</span><a href="#">Back to top</a></footer>
 
 <div id="note" role="status" hidden></div>
 <script>
@@ -348,7 +348,7 @@
     try { localStorage.setItem('anytech-look', root.classList.contains('night') ? 'dark' : 'light'); } catch { /* private window */ }
   });
 
-  // The big "Why AnyTech" menu: opens on hover with a mouse, on tap or click, and with the keyboard.
+  // The big "Why ScreenReach" menu: opens on hover with a mouse, on tap or click, and with the keyboard.
   const opener = document.querySelector('.menu-open');
   const menu = document.getElementById('menu');
   let shut;
@@ -374,14 +374,14 @@
   const release = 'https://github.com/anytech-app/anytech-app.github.io/releases/latest/download/';
   const apps = {
     windows: {
-      file: online ? `${release}AnyTech-Windows.exe` : '../App updates/AnyTech-Laptop-1.4.exe',
-      label: 'Download for Windows', version: 'Version 1.4', size: '108 MB', needs: 'Windows 10 or 11',
+      file: online ? `${release}AnyTech-Windows.exe` : '../App updates/ScreenReach-Laptop-1.5.exe',
+      label: 'Download for Windows', version: 'Version 1.5', size: '108 MB', needs: 'Windows 10 or 11',
       how: '<b>Windows may say "unknown publisher".</b> Press More info, then Run anyway. The first time, allow it on private networks.',
     },
     android: {
-      file: online ? `${release}AnyTech.apk` : '../App updates/AnyTech-1.4.apk',
-      label: 'Download for Android', version: 'Version 1.4', size: '24 MB', needs: 'Android 9 or newer',
-      how: '<b>Open the file when it has downloaded.</b> If Android asks, allow installing apps from your browser. With this version others can see your phone, but not control it; you can still control other devices from it. Had an older AnyTech from this site? Uninstall it first.',
+      file: online ? `${release}AnyTech.apk` : '../App updates/ScreenReach-1.5.apk',
+      label: 'Download for Android', version: 'Version 1.5', size: '24 MB', needs: 'Android 9 or newer',
+      how: '<b>Open the file when it has downloaded.</b> If Android asks, allow installing apps from your browser. With this version others can see your phone, but not control it; you can still control other devices from it. Had an older ScreenReach from this site? Uninstall it first.',
     },
   };
   document.querySelectorAll('[data-get]').forEach((a) => { a.href = apps[a.dataset.get].file; });
