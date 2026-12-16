@@ -168,6 +168,8 @@
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, .button { transition: none !important; } }
 </style>
+<!-- Visitor counter (GoatCounter, free, no cookies). It ignores visits from this laptop's file (file://). -->
+<script data-goatcounter="https://faridsherif.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -384,7 +386,14 @@
       how: '<b>Open the file when it has downloaded.</b> If Android asks, allow installing apps from your browser. With this version others can see your phone, but not control it; you can still control other devices from it. Had an older ScreenReach from this site? Uninstall it first.',
     },
   };
-  document.querySelectorAll('[data-get]').forEach((a) => { a.href = apps[a.dataset.get].file; });
+  document.querySelectorAll('[data-get]').forEach((a) => {
+    a.href = apps[a.dataset.get].file;
+    // Counts each download click in the visitor counter as "download-android" / "download-windows".
+    a.addEventListener('click', () => {
+      const name = a.dataset.get;
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: `download-${name}`, title: `Download for ${name}`, event: true });
+    });
+  });
 
   const tabs = [...document.querySelectorAll('.device')];
   const card = document.getElementById('card');
