@@ -7,6 +7,8 @@
 <meta name="description" content="ScreenReach is a free remote control app for Android and Windows. Control your laptop from your phone, show your phone on your PC, and help someone far away. No account, no ads, encrypted.">
 <link rel="icon" href="icon.png">
 <!-- For search engines and link previews (WhatsApp, Facebook, X). Change the address here if the site moves. -->
+<!-- Google Search Console: proves this site is Sherif's. Keep it, or Search Console stops working. -->
+<meta name="google-site-verification" content="uxWtVKf6YZW000gcQA8qpDIdtKHNe3v3rlv3XwABETo">
 <link rel="canonical" href="https://screenreach-ghcapps.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ScreenReach">
@@ -49,9 +51,21 @@
   {
     const root = document.documentElement;
     let saved = null;
-    try { saved = localStorage.getItem('anytech-look'); } catch { /* private window */ }
+    try { saved = localStorage.getItem('anytech-look'); } catch (e) { /* private window */ }
     if (saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) root.classList.add('night');
     if (location.protocol !== 'file:') root.classList.add('online');
+    // TVs: moved around with the remote's arrows, so what is chosen must stand out (see .tv in the style).
+    if (/SmartTV|SMART-TV|Tizen|Web0S|webOS|NetCast|HbbTV|BRAVIA|GoogleTV|Android TV|AFT[A-Z]|CrKey|Roku|VIDAA|Philips|TV Safari/i.test(navigator.userAgent)) root.classList.add('tv');
+    // Older browsers (many TVs) don't space flex rows with "gap": they get margins instead (.nogap in the style).
+    addEventListener('DOMContentLoaded', () => {
+      const t = document.createElement('div');
+      t.style.cssText = 'display:flex;flex-direction:column;gap:1px;position:absolute';
+      t.appendChild(document.createElement('div'));
+      t.appendChild(document.createElement('div'));
+      document.body.appendChild(t);
+      if (t.scrollHeight !== 1) root.classList.add('nogap');
+      t.remove();
+    });
   }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,18 +84,18 @@
   }
   * { box-sizing: border-box; min-width: 0; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--page); color: var(--text); font: 17px/1.55 Onest, "Segoe UI", Roboto, sans-serif; overflow-x: clip; transition: background .25s, color .25s; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 17px/1.55 Onest, "Segoe UI", Roboto, sans-serif; overflow-x: hidden; overflow-x: clip; transition: background .25s, color .25s; }
   h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
   ol, ul { list-style: none; }
   h1, h2 { font-weight: 800; line-height: 1.05; letter-spacing: -.025em; text-wrap: balance; }
-  h1 { font-size: clamp(38px, 4.6vw, 64px); }
-  h2 { font-size: clamp(32px, 3.6vw, 48px); }
+  h1 { font-size: 52px; font-size: clamp(38px, 4.6vw, 64px); }
+  h2 { font-size: 40px; font-size: clamp(32px, 3.6vw, 48px); }
   h3 { font-size: 20px; font-weight: 800; line-height: 1.25; }
   a { color: inherit; }
   :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-  .band { padding: clamp(56px, 7vw, 108px) max(20px, (100% - 1240px) / 2); }
+  .band { padding: 72px 5%; padding: clamp(56px, 7vw, 108px) max(20px, (100% - 1240px) / 2); }
 
-  .top { background: var(--top); color: var(--top-text); padding-block: 0; position: relative; z-index: 2; overflow-x: clip; transition: background .25s, color .25s; }
+  .top { background: var(--top); color: var(--top-text); padding-top: 0; padding-bottom: 0; position: relative; z-index: 2; overflow-x: hidden; overflow-x: clip; transition: background .25s, color .25s; }
   header { display: flex; align-items: center; gap: 12px; padding: 22px 0; position: relative; }
   header > img { width: 44px; height: 44px; border-radius: 12px; }
   header > b { font-size: 21px; font-weight: 800; }
@@ -89,7 +103,7 @@
   nav a, .menu-open { text-decoration: none; padding: 10px 0; }
   nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
   nav .outline { border: 2px solid currentColor; border-radius: 14px; padding: 8px 16px; }
-  nav .outline:hover { text-decoration: none; background: color-mix(in srgb, currentColor 12%, transparent); }
+  nav .outline:hover { text-decoration: none; background: rgba(128, 128, 128, .18); background: color-mix(in srgb, currentColor 12%, transparent); }
 
   /* Light / dark switch */
   .theme { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; color: inherit; font: inherit; font-weight: 600; cursor: pointer; padding: 6px 0; }
@@ -115,9 +129,9 @@
   .menu a:hover { color: var(--blue); text-decoration: none; }
   .menu .feature { background: var(--mist); border-radius: 16px; padding: 18px; display: grid; align-content: start; gap: 8px; }
   .menu .feature p { color: var(--soft); font-size: 15px; font-weight: 400; }
-  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; gap: clamp(24px, 4vw, 64px); align-items: center; }
   .hero > div { padding: 24px 0 72px; }
-  .hero p { font-size: clamp(18px, 1.5vw, 21px); margin: 22px 0 32px; max-width: 30em; }
+  .hero p { font-size: 19px; font-size: clamp(18px, 1.5vw, 21px); margin: 22px 0 32px; max-width: 30em; }
   .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
   .button { display: inline-grid; align-content: center; min-height: 64px; padding: 10px 24px; border-radius: 18px; background: #fff; color: var(--ink); font-weight: 600; font-size: 18px; line-height: 1.25; text-decoration: none; transition: transform .15s; }
   .button:hover { transform: translateY(-2px); }
@@ -149,7 +163,7 @@
 
   .safe { background: var(--ink); color: #fff; }
   :root.night .safe { background: #050b10; }
-  .bar { display: flex; align-items: center; gap: 18px; width: fit-content; margin: 0 auto clamp(40px, 5vw, 64px); background: #fff; color: var(--ink); border-radius: 20px; padding: 14px 14px 14px 26px; font-size: clamp(17px, 2vw, 24px); font-weight: 600; }
+  .bar { display: flex; align-items: center; gap: 18px; width: -webkit-fit-content; width: fit-content; margin: 0 auto 52px; margin: 0 auto clamp(40px, 5vw, 64px); background: #fff; color: var(--ink); border-radius: 20px; padding: 14px 14px 14px 26px; font-size: 20px; font-size: clamp(17px, 2vw, 24px); font-weight: 600; }
   .bar i { font-style: normal; background: #d93a2b; color: #fff; border-radius: 12px; padding: 10px 22px; }
   .safe h2 { text-align: center; }
   .safe ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 48px; }
@@ -180,10 +194,10 @@
   .get { background: var(--top); color: var(--top-text); text-align: center; transition: background .25s, color .25s; }
   .get > p { margin: 14px auto 0; max-width: 34em; font-size: 19px; }
   .devices { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
-  .device { width: 150px; display: grid; justify-items: center; gap: 12px; padding: 24px 12px 18px; border-radius: 22px; border: 2px solid transparent; background: color-mix(in srgb, currentColor 8%, transparent); color: inherit; font: inherit; font-weight: 600; cursor: pointer; transition: transform .15s, border-color .15s, background .15s; }
+  .device { width: 150px; display: grid; justify-items: center; gap: 12px; padding: 24px 12px 18px; border-radius: 22px; border: 2px solid transparent; background: rgba(128, 128, 128, .14); background: color-mix(in srgb, currentColor 8%, transparent); color: inherit; font: inherit; font-weight: 600; cursor: pointer; transition: transform .15s, border-color .15s, background .15s; }
   .device:hover { transform: translateY(-3px); }
   .device svg { width: 56px; height: 56px; opacity: .65; transition: opacity .15s; }
-  .device[aria-selected="true"] { border-color: currentColor; background: color-mix(in srgb, currentColor 14%, transparent); }
+  .device[aria-selected="true"] { border-color: currentColor; background: rgba(128, 128, 128, .24); background: color-mix(in srgb, currentColor 14%, transparent); }
   .device[aria-selected="true"] svg { opacity: 1; }
   .card { max-width: 640px; margin: 28px auto 0; background: var(--card); color: var(--text); border-radius: 26px; padding: 30px; display: grid; gap: 18px; justify-items: center; box-shadow: 0 24px 50px -24px #0c1a2480; }
   .card .button { min-width: 280px; text-align: center; }
@@ -193,8 +207,25 @@
   .get .later { margin-top: 22px; font-size: 15px; opacity: .85; }
 
   footer { background: var(--top); color: var(--top-text); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; transition: background .25s, color .25s; }
-  footer.band { padding-block: 0 32px; }
+  footer.band { padding-top: 0; padding-bottom: 32px; }
   #note { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 40px); background: var(--ink); color: #fff; border: 2px solid #fff; border-radius: 14px; padding: 12px 18px; font-size: 15px; }
+
+  /* TVs: the remote's arrows move a highlight, so make it big and yellow; show the normal pointer on the picture. */
+  .tv a:focus, .tv button:focus, .tv summary:focus { outline: 5px solid var(--sun); outline-offset: 5px; }
+  .tv .button:focus, .tv .device:focus { transform: scale(1.06); }
+  .tv .stage { cursor: auto; }
+  /* Older browsers: grid spacing by its old name, and margins where flex "gap" isn't known (.nogap is set by the script at the top). */
+  .hero { grid-gap: 40px; } .steps { grid-gap: 24px; } .uses ul { grid-gap: 0 64px; } .safe ul { grid-gap: 40px; } .menu { grid-gap: 28px; }
+  .nogap header > b { margin-left: 12px; }
+  .nogap nav > * + * { margin-left: 26px; }
+  .nogap .menu-open svg { margin-left: 6px; }
+  .nogap .theme .track { margin-right: 10px; }
+  .nogap .buttons .button { margin: 0 12px 12px 0; }
+  .nogap .devices .device { margin: 8px; }
+  .nogap .bar i { margin-left: 18px; }
+  .nogap .card .facts span { margin: 4px 11px; }
+  .nogap .tip > div > a { margin-top: 24px; }
+  .nogap footer > * + * { margin-left: 16px; }
 
   @media (max-width: 860px) {
     .hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -287,7 +318,7 @@
       <rect x="34" y="24" width="612" height="408" rx="24" fill="#14222c"/>
       <rect x="36" y="26" width="608" height="404" rx="22" fill="none" stroke="#48606f" stroke-width="2"/>
       <circle cx="340" cy="38" r="3" fill="#48606f"/>
-      <g class="screen" transform="translate(60 52)"><g clip-path="url(#cut)"><use href="#desk" width="560" height="350"/><g class="cursor"><use href="#arrow"/></g></g></g>
+      <g class="screen" transform="translate(60 52)"><g clip-path="url(#cut)"><use href="#desk" xlink:href="#desk" width="560" height="350"/><g class="cursor"><use href="#arrow" xlink:href="#arrow"/></g></g></g>
       <path d="M0 432h680l-14 34q-5 14-24 14H38q-19 0-24-14z" fill="url(#metal)"/>
       <path d="M270 432h140l-7 9q-3 5-10 5H287q-7 0-10-5z" fill="#8a9aa5"/>
       <path d="M0 432h680v4H0z" fill="#fff"/>
@@ -298,7 +329,7 @@
         <rect x="2" y="2" width="428" height="214" rx="34" fill="none" stroke="#5c7585" stroke-width="2"/>
         <rect x="10" y="10" width="412" height="198" rx="27" fill="#000"/>
         <circle cx="30" cy="109" r="5.500" fill="#1b2a35"/>
-        <g class="screen" transform="translate(58 10) scale(.5657)"><g clip-path="url(#cut)"><use href="#desk" width="560" height="350"/><g class="cursor"><circle r="38" fill="#2d9cdb" opacity=".35"/><circle r="38" fill="none" stroke="#fff" stroke-width="4"/><use href="#arrow"/></g></g></g>
+        <g class="screen" transform="translate(58 10) scale(.5657)"><g clip-path="url(#cut)"><use href="#desk" xlink:href="#desk" width="560" height="350"/><g class="cursor"><circle r="38" fill="#2d9cdb" opacity=".35"/><circle r="38" fill="none" stroke="#fff" stroke-width="4"/><use href="#arrow" xlink:href="#arrow"/></g></g></g>
         <circle cx="398" cy="178" r="15" fill="#2d9cdb"/><path d="M391 173h14m-14 5h14m-14 5h14" stroke="#0c1a24" stroke-width="2.400" stroke-linecap="round"/>
       </g>
     </svg>
@@ -391,8 +422,10 @@
   const screens = [...stage.querySelectorAll('.screen')];
   const place = (x, y) => screens.forEach((s) => s.querySelector('.cursor').setAttribute('transform', `translate(${x} ${y})`));
   place(96, 190);
-  stage.addEventListener('pointermove', (e) => {
-    const over = [...screens].reverse().map((s) => new DOMPoint(e.clientX, e.clientY).matrixTransform(s.getScreenCTM().inverse())).find((p) => p.x >= 0 && p.x <= 560 && p.y >= 0 && p.y <= 350);
+  // SVG points and mouse events also work in older browsers (TVs), where DOMPoint or pointer events may be missing.
+  const point = (x, y) => { const p = stage.createSVGPoint(); p.x = x; p.y = y; return p; };
+  stage.addEventListener(window.PointerEvent ? 'pointermove' : 'mousemove', (e) => {
+    const over = [...screens].reverse().map((s) => point(e.clientX, e.clientY).matrixTransform(s.getScreenCTM().inverse())).find((p) => p.x >= 0 && p.x <= 560 && p.y >= 0 && p.y <= 350);
     if (over) place(over.x, over.y);
   });
 
@@ -405,7 +438,7 @@
   theme.addEventListener('click', () => {
     root.classList.toggle('night');
     showLook();
-    try { localStorage.setItem('anytech-look', root.classList.contains('night') ? 'dark' : 'light'); } catch { /* private window */ }
+    try { localStorage.setItem('anytech-look', root.classList.contains('night') ? 'dark' : 'light'); } catch (e) { /* private window */ }
   });
 
   // The big "Why ScreenReach" menu: opens on hover with a mouse, on tap or click, and with the keyboard.
