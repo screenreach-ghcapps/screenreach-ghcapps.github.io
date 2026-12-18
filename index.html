@@ -622,13 +622,14 @@
   function ring() {
     const box = make('div');
     if (!time) { box.append(make('div', { className: 'spinner' })); return box; }
-    const part = time.limit ? Math.max(0, Math.min(1, time.left / time.limit)) : 0;
+    const free = time.left < 0; // an account with no limit
+    const part = free ? 1 : time.limit ? Math.max(0, Math.min(1, time.left / time.limit)) : 0;
     const round = 2 * Math.PI * 50;
-    box.innerHTML = `<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${hours(time.left)} left this week">
+    box.innerHTML = `<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${free ? 'No time limit' : `${hours(time.left)} left this week`}">
       <circle class="back" cx="60" cy="60" r="50"/>
       <circle class="fill${part < 0.15 ? ' low' : ''}" cx="60" cy="60" r="50" stroke-dasharray="${round}" stroke-dashoffset="${round}"/>
-      <text x="60" y="60" font-size="19" font-weight="800">${hours(time.left)}</text>
-      <text x="60" y="80" font-size="10" opacity=".7">left this week</text></svg>`;
+      <text x="60" y="60" font-size="19" font-weight="800">${free ? 'No limit' : hours(time.left)}</text>
+      <text x="60" y="80" font-size="10" opacity=".7">${free ? 'on this account' : 'left this week'}</text></svg>`;
     // Fills up after it is drawn, so it moves.
     requestAnimationFrame(() => requestAnimationFrame(() => { const f = box.querySelector('.fill'); if (f) f.setAttribute('stroke-dashoffset', String(round * (1 - part))); }));
     return box;
@@ -665,7 +666,7 @@
       title.textContent = 'Your ScreenReach';
       picture.replaceChildren(ring());
       p(make('span', { className: 'who', textContent: user.email || '' }));
-      p('Free time for letting others see your devices. It counts on all your devices together and starts again every Monday.');
+      p(time && time.left < 0 ? 'This account has no time limit.' : 'Free time for letting others see your devices. It counts on all your devices together and starts again every Monday.');
       acts.append(make('button', { type: 'button', className: 'button', textContent: 'Sign out', onclick: () => signOut(auth) }));
       acts.append(make('button', { type: 'button', className: 'small red', textContent: 'Delete my account', onclick: removeAccount }));
     } else {
