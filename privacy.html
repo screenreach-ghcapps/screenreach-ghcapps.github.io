@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy – ScreenReach</title>
+<meta name="description" content="What ScreenReach keeps when you sign in, and what it never sees.">
+<link rel="icon" href="icon.png">
+<link rel="canonical" href="https://screenreach-ghcapps.github.io/privacy.html">
+<script>
+  try { if (localStorage.getItem('anytech-look') ? localStorage.getItem('anytech-look') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.className = 'night'; } catch (e) { /* private window */ }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap">
+<style>
+  :root { --blue: #2d9cdb; --ink: #0c1a24; --page: #fff; --text: #0c1a24; --soft: #4c5d69; --mist: #eaf5fc; --top: #2d9cdb; }
+  :root.night { --page: #0b151c; --text: #e6eff5; --soft: #9fb3c1; --mist: #122330; --top: #0f2433; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 17px/1.6 Onest, "Segoe UI", Roboto, sans-serif; }
+  .top { background: var(--top); color: var(--ink); padding: 22px 5%; }
+  .night .top { color: #fff; }
+  .top a { display: inline-flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; font-weight: 800; font-size: 21px; }
+  .top img { width: 44px; height: 44px; border-radius: 12px; }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 20px 80px; }
+  h1 { font-size: 44px; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 12px; }
+  h2 { font-size: 24px; margin: 40px 0 8px; }
+  p, li { color: var(--soft); }
+  b { color: var(--text); }
+  ul { padding-left: 22px; }
+  .box { background: var(--mist); border-radius: 22px; padding: 22px 26px; margin-top: 28px; }
+  .box p { margin: 0; }
+  a { color: var(--blue); }
+</style>
+</head>
+<body>
+<div class="top"><a href="./"><img src="icon.png" alt="">ScreenReach</a></div>
+<main>
+  <h1>Privacy</h1>
+  <p>ScreenReach is a free app by GHCcreation for seeing and controlling another phone or laptop. This page says what it keeps about you. Last changed: 18 December 2026.</p>
+
+  <div class="box"><p><b>Your screen, your typing and your chat are never kept or seen by us.</b> They go encrypted from one device straight to the other. When the two devices are on different Wi-Fi, they pass through our relay, which can't read them.</p></div>
+
+  <h2>When you sign in with Google</h2>
+  <p>To let others connect to your device, you sign in with your Google account. Sign-in is done by Google Firebase. We keep only:</p>
+  <ul>
+    <li><b>Your email address and a Google account number</b>, so the app knows it is you.</li>
+    <li><b>How many minutes you were seen by others this week</b>, because the free time is 3.5 hours a week. It starts again every Monday.</li>
+  </ul>
+  <p>We don't keep your name, your photo, your contacts or anything else from your Google account, and we never sell or share anything.</p>
+
+  <h2>On your device</h2>
+  <p>The app keeps its settings, the devices you connected to recently, and your sign-in on your own device.</p>
+
+  <h2>This website</h2>
+  <p>The website counts visits with GoatCounter, which uses no cookies and doesn't follow you to other sites.</p>
+
+  <h2>Deleting your account</h2>
+  <p>Open <a href="./">the website</a>, press <b>Account</b>, then <b>Delete my account</b>. Your email address is removed. The number of minutes you used this week stays, without your email, until the week is over, so that deleting doesn't give new free time.</p>
+</main>
+</body>
+</html>
