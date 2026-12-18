@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScreenReach – Free Remote Control App: Use Your Laptop From Your Phone</title>
-<meta name="description" content="ScreenReach is a free remote control app for Android and Windows. Control your laptop from your phone, show your phone on your PC, and help someone far away. No account, no ads, encrypted.">
+<meta name="description" content="ScreenReach is a free remote control app for Android and Windows. Control your laptop from your phone, show your phone on your PC, and help someone far away. Free, no ads, encrypted.">
 <link rel="icon" href="icon.png">
 <!-- For search engines and link previews (WhatsApp, Facebook, X). Change the address here if the site moves. -->
 <!-- Google Search Console: proves this site is Sherif's. Keep it, or Search Console stops working. -->
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ScreenReach">
 <meta property="og:title" content="ScreenReach – Free Remote Control App">
-<meta property="og:description" content="Control your laptop from your phone, or see your phone on your laptop. Free for Android and Windows, no account.">
+<meta property="og:description" content="Control your laptop from your phone, or see your phone on your laptop. Free for Android and Windows, no ads.">
 <meta property="og:url" content="https://screenreach-ghcapps.github.io/">
 <meta property="og:image" content="https://screenreach-ghcapps.github.io/icon.png">
 <meta name="twitter:card" content="summary">
@@ -28,7 +28,7 @@
       "applicationCategory": "UtilitiesApplication",
       "applicationSubCategory": "Remote desktop",
       "operatingSystem": "Android 9+, Windows 10, Windows 11",
-      "softwareVersion": "1.5",
+      "softwareVersion": "1.7",
       "url": "https://screenreach-ghcapps.github.io/",
       "image": "https://screenreach-ghcapps.github.io/icon.png",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -37,7 +37,7 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "Is ScreenReach free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every feature is free, with no account and no ads." } },
+        { "@type": "Question", "name": "Is ScreenReach free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every feature is free, with no ads. You only sign in with your Google account to let others connect to your device." } },
         { "@type": "Question", "name": "Can I control my laptop from my phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Put ScreenReach on your Android phone and your Windows laptop, type the laptop's nine numbers on the phone, and press Accept on the laptop. Your finger moves the mouse and you can type with the phone's keyboard." } },
         { "@type": "Question", "name": "Does it work on a different Wi-Fi?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It works from anywhere with internet. On the same Wi-Fi it is fastest." } },
         { "@type": "Question", "name": "Is it safe?", "acceptedAnswer": { "@type": "Answer", "text": "Nobody can see or touch your device until you press Accept, the connection is encrypted, and you can stop at any moment." } }
@@ -227,6 +227,42 @@
   .nogap .tip > div > a { margin-top: 24px; }
   .nogap footer > * + * { margin-left: 16px; }
 
+  /* Sign in with Google (Firebase): the button in the menu bar and the account window. Hidden until the sign-in script
+     has loaded, so old browsers (some TVs) simply don't show it. */
+  .signin { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; color: inherit; font: inherit; font-weight: 600; cursor: pointer; padding: 10px 0; white-space: nowrap; }
+  .signin[hidden] { display: none; }
+  .signin .face { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 15px; font-weight: 800; }
+  :root.night .signin .face { background: var(--blue); color: var(--ink); }
+  .signin:hover span:last-child { text-decoration: underline; text-underline-offset: 5px; }
+  .sheet { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 20; background: rgba(12, 26, 36, .55); display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .sheet[hidden] { display: none; }
+  .panel { position: relative; width: 100%; max-width: 440px; max-height: 100%; overflow-y: auto; background: var(--card); color: var(--text); border-radius: 28px; padding: 36px 30px 30px; text-align: center; box-shadow: 0 30px 70px -20px #0c1a2499; animation: rise .22s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+  .panel h2 { font-size: 28px; margin-top: 18px; }
+  .panel p { color: var(--soft); margin-top: 10px; }
+  .panel p b { color: var(--text); }
+  .panel .who { font-weight: 600; color: var(--text); word-break: break-all; }
+  .panel .x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--mist); color: var(--text); font-family: inherit; font-size: 26px; line-height: 1; cursor: pointer; }
+  .panel .logo { width: 84px; height: 84px; border-radius: 22px; }
+  .panel .acts { display: grid; gap: 10px; margin-top: 24px; }
+  .panel .acts .button { justify-content: center; text-align: center; min-height: 56px; border: 2px solid var(--card-line); }
+  .panel .acts .button.dark { border-color: transparent; }
+  .panel .small { background: none; border: 0; color: var(--soft); font: inherit; font-size: 15px; cursor: pointer; text-decoration: underline; padding: 6px; }
+  .panel .small.red { color: #d93a2b; }
+  .google { display: inline-flex !important; align-items: center; justify-content: center; gap: 12px; }
+  .google svg { width: 22px; height: 22px; flex: none; }
+  /* The ring: this week's free time that is left */
+  .ring { width: 170px; height: 170px; display: block; margin: 0 auto; }
+  .ring circle { fill: none; stroke-width: 14; }
+  .ring .back { stroke: var(--mist); }
+  .ring .fill { stroke: var(--blue); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 60px 60px; transition: stroke-dashoffset 1s ease-out; }
+  .ring .low { stroke: #d93a2b; }
+  .ring text { fill: var(--text); font-family: inherit; text-anchor: middle; }
+  .spinner { width: 34px; height: 34px; margin: 18px auto 0; border-radius: 50%; border: 4px solid var(--mist); border-top-color: var(--blue); animation: turn 1s linear infinite; }
+  @keyframes turn { to { transform: rotate(360deg); } }
+  .nogap .signin .face { margin-right: 8px; }
+  .nogap .panel .acts > * + * { margin-top: 10px; }
+
   @media (max-width: 860px) {
     .hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .hero > div { padding: 20px 0 32px; }
@@ -259,6 +295,7 @@
       <button class="menu-open" type="button" aria-expanded="false" aria-controls="menu">Why ScreenReach<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <a href="#how">How it works</a><a href="#safe">Safety</a><a href="#tip" data-tip>Give a tip</a>
       <a class="outline" href="#download">Downloads</a>
+      <button class="signin" type="button" data-signin hidden><span>Sign in</span></button>
       <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark look">
         <span class="track"><span class="knob">
           <svg class="sun" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="3" fill="#f2a81d"/><path d="M7 .8v1.6M7 11.6v1.6M.8 7h1.6M11.6 7h1.6M2.6 2.6l1.1 1.1M10.3 10.3l1.1 1.1M2.6 11.4l1.1-1.1M10.3 3.7l1.1-1.1" stroke="#f2a81d" stroke-width="1.3" stroke-linecap="round"/></svg>
@@ -268,7 +305,7 @@
     </nav>
     <div class="menu" id="menu">
       <div><h3>Benefits</h3>
-        <a href="#tip">Free, with nothing locked</a><a href="#how">No account to make</a><a href="#safe">You're always asked first</a><a href="#safe">Encrypted all the way</a></div>
+        <a href="#tip">Free, with nothing locked</a><a href="#how">Sign in with Google, nothing to fill in</a><a href="#safe">You're always asked first</a><a href="#safe">Encrypted all the way</a></div>
       <div><h3>Features</h3>
         <a href="#how">See and control the screen</a><a href="#uses">Type with a real keyboard</a><a href="#uses">Copy and paste across</a><a href="#uses">From another Wi-Fi too</a><a href="#uses">Chat while you share</a><a href="#uses">Fast, Normal or Sharp</a></div>
       <div><h3>By need</h3>
@@ -342,7 +379,7 @@
     <ol class="steps">
       <li>
         <div class="shot" aria-hidden="true"><div class="ui">This device<strong>216 486 895</strong><span>Ready. You're always asked first</span></div></div>
-        <div><h3>Open it on both</h3><p>Each device has its own nine numbers. There's no account to make.</p></div>
+        <div><h3>Open it on both</h3><p>Each device has its own nine numbers. To let others in, sign in with Google: nothing to fill in.</p></div>
       </li>
       <li>
         <div class="shot" aria-hidden="true"><div class="ui box">216 486 895<svg viewBox="0 0 50 50"><rect width="50" height="50" rx="15" fill="#2d9cdb"/><path d="M15 25h19m-8-8 8 8-8 8" fill="none" stroke="#0c1a24" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -380,7 +417,7 @@
 
   <section class="band tip" id="tip">
     <div>
-      <div><h2>Free, and it stays free</h2><p data-tip>If ScreenReach helped you, you can give any amount you like. You get the same app either way.</p><p data-no-tip hidden>Every feature is included, with no account and no ads.</p></div>
+      <div><h2>Free, and it stays free</h2><p data-tip>If ScreenReach helped you, you can give any amount you like. You get the same app either way.</p><p data-no-tip hidden>Every feature is included, with no ads.</p></div>
       <a class="button dark" href="#" data-tip data-soon>Give a tip</a>
     </div>
   </section>
@@ -388,7 +425,7 @@
   <section class="band faq" id="faq">
     <h2>Questions people ask</h2>
     <div class="qs">
-      <details><summary>Is ScreenReach free?</summary><p>Yes. Every feature is free, with no account and no ads.</p></details>
+      <details><summary>Is ScreenReach free?</summary><p>Yes. Every feature is free, with no ads. You only sign in with your Google account to let others connect to your device.</p></details>
       <details><summary>Can I control my laptop from my phone?</summary><p>Yes. Put ScreenReach on your Android phone and your Windows laptop, type the laptop's nine numbers on the phone, and press Accept on the laptop. Your finger moves the mouse and you can type with the phone's keyboard.</p></details>
       <details><summary>Does it work on a different Wi-Fi?</summary><p>Yes. It works from anywhere with internet. On the same Wi-Fi it is fastest.</p></details>
       <details><summary>Is it safe?</summary><p>Nobody can see or touch your device until you press Accept, the connection is encrypted, and you can stop at any moment.</p></details>
@@ -412,7 +449,18 @@
     <p class="later">Mac, iPhone and Linux: not yet.</p>
   </section>
 </main>
-<footer class="band"><span>ScreenReach by GHCcreation</span><a href="#">Back to top</a></footer>
+<footer class="band"><span>ScreenReach by GHCcreation</span><a href="privacy.html">Privacy</a><a href="#">Back to top</a></footer>
+
+<!-- Your account: filled in by the sign-in script at the end -->
+<div class="sheet" id="account" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="account-title">
+    <button class="x" type="button" data-close aria-label="Close">&times;</button>
+    <div id="account-picture"></div>
+    <h2 id="account-title">Sign in</h2>
+    <div id="account-body"></div>
+    <div class="acts" id="account-acts"></div>
+  </div>
+</div>
 
 <div id="note" role="status" hidden></div>
 <script>
@@ -467,13 +515,13 @@
   const release = 'https://github.com/screenreach-ghcapps/screenreach-ghcapps.github.io/releases/latest/download/';
   const apps = {
     windows: {
-      file: online ? `${release}ScreenReach-Windows.exe` : '../App updates/ScreenReach-Laptop-1.6.exe',
-      label: 'Download for Windows', version: 'Version 1.6', size: '108 MB', needs: 'Windows 10 or 11',
+      file: online ? `${release}ScreenReach-Windows.exe` : '../App updates/ScreenReach-Laptop-1.7.exe',
+      label: 'Download for Windows', version: 'Version 1.7', size: '108 MB', needs: 'Windows 10 or 11',
       how: '<b>Windows may say "unknown publisher".</b> Press More info, then Run anyway. The first time, allow it on private networks.',
     },
     android: {
-      file: online ? `${release}ScreenReach.apk` : '../App updates/ScreenReach-1.5.apk',
-      label: 'Download for Android', version: 'Version 1.5', size: '24 MB', needs: 'Android 9 or newer',
+      file: online ? `${release}ScreenReach.apk` : '../App updates/ScreenReach-1.6.apk',
+      label: 'Download for Android', version: 'Version 1.6', size: '27 MB', needs: 'Android 9 or newer',
       how: '<b>Open the file when it has downloaded.</b> If Android asks, allow installing apps from your browser. With this version others can see your phone, but not control it; you can still control other devices from it. Had an older ScreenReach from this site? Uninstall it first.',
     },
   };
@@ -525,6 +573,187 @@
     timer = setTimeout(() => { note.hidden = true; }, 3000);
   }));
 }
+</script>
+<script type="module">
+  // Sign in with Google (Sherif, 2026-12-18), through Firebase (project screenreach-7eb74, free Spark plan).
+  // - Shows the week's free time that is left (asked from the relay, which counts it per Google account).
+  // - ?app=laptop&s=<code>: the laptop app opened this page to sign in (Google doesn't allow sign-in inside an app
+  //   window). After the sign-in the page leaves it at the relay under that code, and the app picks it up.
+  // Only online: Google's sign-in doesn't work from a file on this laptop.
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+  import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut, deleteUser } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+
+  const RELAY = 'https://remote-control-relay.ghc-remote-1kf4d.workers.dev';
+  const auth = getAuth(initializeApp({
+    apiKey: 'AIzaSyAsYFtlKAUv3FLeLf71wY9kP3Wqf0KgCaY',
+    authDomain: 'screenreach-7eb74.firebaseapp.com',
+    projectId: 'screenreach-7eb74',
+    storageBucket: 'screenreach-7eb74.firebasestorage.app',
+    messagingSenderId: '145519135539',
+    appId: '1:145519135539:web:6e299379f9c98c93aa0c46',
+  }));
+
+  const $ = (id) => document.getElementById(id);
+  const sheet = $('account');
+  const opener = document.querySelector('[data-signin]');
+  const query = new URLSearchParams(location.search);
+  const laptop = query.get('app') === 'laptop' && /^[0-9a-f]{32,64}$/.test(query.get('s') || '') ? query.get('s') : null;
+  let user = null;
+  let time = null; // {left, limit} in seconds, from the relay
+  let step = laptop ? 'laptop' : 'home'; // home | laptop | busy | sent | error
+  let problem = '';
+
+  const make = (tag, props, ...kids) => {
+    const e = document.createElement(tag);
+    Object.assign(e, props || {});
+    kids.forEach((k) => k != null && e.append(k));
+    return e;
+  };
+  const G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+  const googleButton = (text, onclick) => {
+    const b = make('button', { type: 'button', className: 'button dark google', onclick });
+    b.innerHTML = G;
+    b.append(text);
+    return b;
+  };
+  const hours = (s) => { const m = Math.floor(s / 60); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; };
+
+  /** The ring with the time left this week. */
+  function ring() {
+    const box = make('div');
+    if (!time) { box.append(make('div', { className: 'spinner' })); return box; }
+    const part = time.limit ? Math.max(0, Math.min(1, time.left / time.limit)) : 0;
+    const round = 2 * Math.PI * 50;
+    box.innerHTML = `<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${hours(time.left)} left this week">
+      <circle class="back" cx="60" cy="60" r="50"/>
+      <circle class="fill${part < 0.15 ? ' low' : ''}" cx="60" cy="60" r="50" stroke-dasharray="${round}" stroke-dashoffset="${round}"/>
+      <text x="60" y="60" font-size="19" font-weight="800">${hours(time.left)}</text>
+      <text x="60" y="80" font-size="10" opacity=".7">left this week</text></svg>`;
+    // Fills up after it is drawn, so it moves.
+    requestAnimationFrame(() => requestAnimationFrame(() => { const f = box.querySelector('.fill'); if (f) f.setAttribute('stroke-dashoffset', String(round * (1 - part))); }));
+    return box;
+  }
+
+  function draw() {
+    const title = $('account-title');
+    const body = $('account-body');
+    const acts = $('account-acts');
+    const picture = $('account-picture');
+    body.replaceChildren();
+    acts.replaceChildren();
+    picture.replaceChildren(make('img', { className: 'logo', src: 'icon.png', alt: '' }));
+    const p = (...kids) => body.append(make('p', null, ...kids));
+    if (step === 'busy') {
+      title.textContent = 'One moment…';
+      body.append(make('div', { className: 'spinner' }));
+    } else if (step === 'sent') {
+      title.textContent = 'Your laptop is signed in';
+      p('Go back to ScreenReach on your laptop. You can close this page.');
+    } else if (step === 'error') {
+      title.textContent = "That didn't work";
+      p(problem);
+      acts.append(make('button', { type: 'button', className: 'button dark', textContent: 'Try again', onclick: () => { step = laptop ? 'laptop' : 'home'; draw(); } }));
+    } else if (step === 'laptop') {
+      title.textContent = 'Sign in ScreenReach on your laptop';
+      p('Only go on if you just pressed ', make('b', { textContent: 'Sign in' }), ' in the ScreenReach app on this computer.');
+      if (user) {
+        p('Signed in as ', make('span', { className: 'who', textContent: user.email || 'your Google account' }));
+        acts.append(make('button', { type: 'button', className: 'button dark', textContent: 'Sign in the laptop with this account', onclick: sendToLaptop }));
+        acts.append(make('button', { type: 'button', className: 'small', textContent: 'Use another account', onclick: () => signIn(true) }));
+      } else acts.append(googleButton('Sign in with Google', () => signIn(false)));
+    } else if (user) {
+      title.textContent = 'Your ScreenReach';
+      picture.replaceChildren(ring());
+      p(make('span', { className: 'who', textContent: user.email || '' }));
+      p('Free time for letting others see your devices. It counts on all your devices together and starts again every Monday.');
+      acts.append(make('button', { type: 'button', className: 'button', textContent: 'Sign out', onclick: () => signOut(auth) }));
+      acts.append(make('button', { type: 'button', className: 'small red', textContent: 'Delete my account', onclick: removeAccount }));
+    } else {
+      title.textContent = 'Sign in to ScreenReach';
+      p('Use the same Google account as in the app to see how much free time you have left this week.');
+      acts.append(googleButton('Sign in with Google', () => signIn(false)));
+      acts.append(make('a', { className: 'small', href: 'privacy.html', textContent: 'What we keep' }));
+    }
+  }
+
+  function drawOpener() {
+    opener.replaceChildren();
+    if (user) opener.append(make('span', { className: 'face', textContent: (user.email || '?')[0].toUpperCase() }), make('span', { textContent: 'Account' }));
+    else opener.append(make('span', { textContent: 'Sign in' }));
+    opener.setAttribute('aria-label', user ? `Account: ${user.email || ''}` : 'Sign in');
+  }
+
+  function open() { sheet.hidden = false; draw(); const b = sheet.querySelector('.acts button, .x'); if (b) b.focus(); }
+  function close() { sheet.hidden = true; opener.focus(); }
+
+  const why = (e) => {
+    const code = (e && e.code) || '';
+    if (code === 'auth/popup-blocked') return 'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.';
+    if (code === 'auth/unauthorized-domain') return "Sign-in isn't switched on for this address yet.";
+    if (code === 'auth/network-request-failed') return 'No internet connection. Check it and try again.';
+    if (code === 'auth/requires-recent-login') return 'Sign out, sign in again, then delete the account.';
+    return 'Something went wrong. Try again in a moment.';
+  };
+
+  async function signIn(another) {
+    const provider = new GoogleAuthProvider();
+    if (another) provider.setCustomParameters({ prompt: 'select_account' });
+    try {
+      user = (await signInWithPopup(auth, provider)).user;
+      if (laptop) await sendToLaptop();
+    } catch (e) {
+      if (e && (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request')) return;
+      problem = why(e);
+      step = 'error';
+      draw();
+    }
+  }
+
+  async function sendToLaptop() {
+    if (!user) return;
+    step = 'busy';
+    draw();
+    try {
+      const res = await fetch(`${RELAY}/handoff?s=${laptop}`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${await user.getIdToken()}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh: user.refreshToken }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      step = 'sent';
+    } catch (e) {
+      problem = "Couldn't reach ScreenReach. Check the internet connection and try again.";
+      step = 'error';
+    }
+    draw();
+  }
+
+  async function loadTime() {
+    time = null;
+    if (!user) return;
+    try {
+      const res = await fetch(`${RELAY}/me`, { headers: { Authorization: `Bearer ${await user.getIdToken()}` } });
+      if (res.ok) { const j = await res.json(); time = { left: j.left, limit: j.limit }; }
+    } catch (e) { /* the ring keeps turning */ }
+    if (!sheet.hidden) draw();
+  }
+
+  async function removeAccount() {
+    if (!user || !confirm('Delete your ScreenReach account? Your apps will be signed out. Your used free time this week stays used.')) return;
+    try { await deleteUser(user); } catch (e) { problem = why(e); step = 'error'; draw(); }
+  }
+
+  opener.addEventListener('click', open);
+  sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) close(); });
+  onAuthStateChanged(auth, (u) => {
+    user = u;
+    drawOpener();
+    loadTime();
+    if (!sheet.hidden) draw();
+  });
+  opener.hidden = false;
+  if (laptop) open();
 </script>
 </body>
 </html>
