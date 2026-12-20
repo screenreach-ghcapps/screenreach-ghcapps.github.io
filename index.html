@@ -64,7 +64,9 @@
         { "@type": "Question", "name": "Is ScreenReach free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every feature is free, with no ads. You only sign in with your Google account to let others connect to your device." } },
         { "@type": "Question", "name": "Can I control my laptop from my phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Put ScreenReach on your Android phone and your Windows laptop, type the laptop's nine numbers on the phone, and press Accept on the laptop. Your finger moves the mouse and you can type with the phone's keyboard." } },
         { "@type": "Question", "name": "Does it work on a different Wi-Fi?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It works from anywhere with internet. On the same Wi-Fi it is fastest." } },
-        { "@type": "Question", "name": "Is it safe?", "acceptedAnswer": { "@type": "Answer", "text": "Nobody can see or touch your device until you press Accept, the connection is encrypted, and you can stop at any moment." } }
+        { "@type": "Question", "name": "Is it safe?", "acceptedAnswer": { "@type": "Answer", "text": "Nobody can see or touch your device until you press Accept, the connection is encrypted, and you can stop at any moment." } },
+        { "@type": "Question", "name": "What happens when someone asks to connect?", "acceptedAnswer": { "@type": "Answer", "text": "Your device shows who is asking, with their nine numbers, and waits for you. Press Accept to let them see your screen, or Decline, and nothing is shared. You can try it in the example above." } },
+        { "@type": "Question", "name": "How do I get help?", "acceptedAnswer": { "@type": "Answer", "text": "Ask your question or tell us about a problem on our GitHub page. It's free; you need a GitHub account to write there." } }
       ]
     }
   ]
@@ -288,6 +290,109 @@
   .nogap .signin .face { margin-right: 8px; }
   .nogap .panel .acts > * + * { margin-top: 10px; }
 
+  /* 2026-12-20: slogan line, "Try it" hint, bigger download buttons */
+  .hero h1 .line2 { display: block; color: #fff; }
+  :root.night .hero h1 .line2 { color: var(--blue); }
+  .show { margin: 0; align-self: end; text-align: center; }
+  .hero .try { display: inline-flex; max-width: none; margin: 0 0 6px; align-items: center; gap: 10px; padding: 9px 18px 9px 12px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 16px; font-weight: 700; box-shadow: 0 10px 24px -12px #0c1a2499; }
+  :root.night .hero .try { background: var(--blue); }
+  .hero .try svg { width: 26px; height: 26px; flex: none; animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translate(5px, -3px); } }
+  .hero .buttons .button { display: inline-flex; align-items: center; gap: 14px; min-height: 78px; padding: 12px 26px 12px 20px; font-size: 20px; box-shadow: 0 14px 28px -14px #0c1a24aa; }
+  .hero .buttons .button svg { width: 36px; height: 36px; flex: none; }
+  .hero .buttons .button span { display: grid; text-align: left; }
+  .hero .free { margin: 14px 0 0; font-size: 15px; font-weight: 600; opacity: .9; }
+
+  /* Why ScreenReach */
+  .why .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+  .why .cards li { background: var(--card); border: 1px solid var(--card-line); border-radius: 24px; padding: 26px; }
+  .why .cards svg { width: 48px; height: 48px; margin-bottom: 14px; }
+  .why .cards p { color: var(--soft); margin-top: 6px; }
+  .why > p, .demo > p, .real > p, .help > p { color: var(--soft); margin-top: 12px; max-width: 40em; font-size: 18px; }
+
+  /* Try a connection: a phone and a laptop you can press on */
+  .demo { background: var(--mist); }
+  .modes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .modes button { font: inherit; font-weight: 700; font-size: 17px; padding: 12px 22px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+  .modes button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  :root.night .modes button[aria-selected="true"] { background: var(--blue); border-color: var(--blue); color: var(--ink); }
+  .rig { display: grid; grid-template-columns: 236px minmax(0, 560px); justify-content: center; gap: 36px; align-items: end; margin-top: 30px; }
+  .dev .who { display: inline-block; margin-bottom: 10px; padding: 4px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; background: var(--card); color: var(--soft); border: 1px solid var(--card-line); }
+  .dev .who.me { background: var(--blue); color: var(--ink); border-color: var(--blue); }
+  .dphone .body { height: 452px; background: #14222c; border-radius: 36px; padding: 12px; box-shadow: 0 24px 40px -22px #0c1a24aa; }
+  .dlaptop .body { background: #14222c; border-radius: 20px 20px 6px 6px; padding: 12px; }
+  .dlaptop .scr { height: 330px; }
+  .dlaptop .base { height: 16px; margin: 0 -26px; border-radius: 0 0 14px 14px; background: linear-gradient(#e9eef1, #a9b7c0); }
+  .scr { position: relative; height: 100%; overflow: hidden; border-radius: 26px; background: #121212; color: #fff; padding: 16px; font-size: 13px; line-height: 1.35; }
+  .dlaptop .scr { border-radius: 10px; background: #0e1a22; }
+  .scr .t { font-size: 20px; font-weight: 800; }
+  .scr .lab { color: #9aa7b0; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-top: 16px; }
+  .scr .tile { background: #2a2a2a; border-radius: 16px; padding: 12px 14px; margin-top: 8px; }
+  .dlaptop .scr .tile { background: #182833; max-width: 260px; }
+  .scr .num { color: #4bb3ee; font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .scr .ok { color: #9aa7b0; }
+  .scr .ok::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #53c27c; margin-right: 6px; }
+  .scr .field { display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 6px 6px 6px 14px; border-radius: 14px; background: #2a2a2a; color: #9aa7b0; font-size: 15px; font-variant-numeric: tabular-nums; cursor: pointer; border: 0; width: 100%; font-family: inherit; text-align: left; }
+  .scr .field.typed { color: #fff; font-weight: 700; }
+  .scr .go { width: 36px; height: 36px; border-radius: 11px; background: #333; display: grid; place-items: center; flex: none; }
+  .scr .go.on { background: var(--blue); }
+  .scr .go svg { width: 18px; height: 18px; }
+  .scr .center { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px; gap: 10px; }
+  .scr .dlg { background: #232f37; border-radius: 18px; padding: 18px; max-width: 290px; text-align: left; box-shadow: 0 16px 30px -10px #000; }
+  .scr .dlg b { display: block; font-size: 15px; margin-bottom: 4px; }
+  .scr .pick { margin-top: 14px; }
+  .scr .pick button { font: inherit; font-weight: 700; font-size: 14px; padding: 10px; border-radius: 12px; border: 0; cursor: pointer; background: #333; color: #ff9d92; }
+  .scr .pick button + button { background: var(--blue); color: var(--ink); }
+  .scr .pic { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+  .scr .pic svg { width: 100%; height: 100%; display: block; }
+  .scr .sbar { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; white-space: nowrap; background: #fff; color: var(--ink); border-radius: 12px; padding: 6px 6px 6px 12px; font-weight: 700; font-size: 12px; box-shadow: 0 8px 18px -8px #000; }
+  .scr .sbar button { font: inherit; border: 0; border-radius: 9px; padding: 6px 12px; background: #d93a2b; color: #fff; cursor: pointer; }
+  .scr .end { position: absolute; left: 10px; right: 10px; bottom: 10px; text-align: center; }
+  .scr .end button { font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: 9px 14px; background: #2a2a2a; color: #fff; cursor: pointer; }
+  .scr .wait { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #333; border-top-color: var(--blue); animation: turn 1s linear infinite; }
+  .scr .again { font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: 10px 16px; background: var(--blue); color: var(--ink); cursor: pointer; }
+  .scr .pic .mouse { position: absolute; width: 18px; height: 26px; animation: wander 5s ease-in-out infinite; }
+  @keyframes wander { 0% { left: 30%; top: 40%; } 35% { left: 62%; top: 30%; } 70% { left: 48%; top: 64%; } 100% { left: 30%; top: 40%; } }
+  .next { animation: ping 1.4s ease-out infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(75, 179, 238, .8); } 100% { box-shadow: 0 0 0 14px rgba(75, 179, 238, 0); } }
+  .guide { margin-top: 30px; background: var(--card); border: 1px solid var(--card-line); border-radius: 24px; padding: 24px 26px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 30px; align-items: center; }
+  .guide ol { display: grid; gap: 8px; counter-reset: s; }
+  .guide li { counter-increment: s; display: flex; gap: 12px; align-items: baseline; color: var(--soft); }
+  .guide li::before { content: counter(s); flex: none; width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 50%; background: var(--mist); color: var(--soft); font-weight: 800; font-size: 14px; }
+  .guide li.now { color: var(--text); font-weight: 700; }
+  .guide li.now::before { background: var(--blue); color: var(--ink); }
+  .guide li.done::before { content: "✓"; background: #53c27c; color: #fff; }
+  .guide .say { grid-column: 1 / -1; font-size: 18px; padding-top: 14px; border-top: 1px solid var(--card-line); }
+  .guide .restart { font: inherit; font-weight: 700; border: 2px solid var(--line); border-radius: 14px; padding: 10px 16px; background: none; color: var(--text); cursor: pointer; align-self: start; }
+
+  /* Pictures of the real app */
+  .real .shots { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 28px; margin-top: 36px; align-items: end; }
+  .real figure { margin: 0; }
+  .real img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--card-line); box-shadow: 0 24px 50px -26px #0c1a24aa; background: #121212; }
+  .real figure.phone img { border-radius: 28px; max-width: 300px; margin: 0 auto; }
+  .real figcaption { color: var(--soft); font-size: 15px; margin-top: 12px; text-align: center; }
+
+  /* How it stays safe: more points, and the privacy policy */
+  .safe .more { text-align: center; margin-top: 40px; color: #b7c8d3; }
+  .safe .more a { color: var(--sun); font-weight: 700; }
+
+  /* Help */
+  .help .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 32px; }
+  .help .ways a { display: block; background: var(--card); border: 1px solid var(--card-line); border-radius: 22px; padding: 24px; color: var(--text); text-decoration: none; transition: transform .15s; }
+  .help .ways a:hover { transform: translateY(-2px); }
+  .help .ways b { display: block; font-size: 19px; color: var(--blue); }
+  .help .ways span { display: block; color: var(--soft); margin-top: 6px; }
+  .why .cards, .help .ways, .real .shots { grid-gap: 20px; } .rig { grid-gap: 36px; }
+
+  @media (max-width: 860px) {
+    .why .cards, .help .ways, .real .shots { grid-template-columns: minmax(0, 1fr); }
+    .rig { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    .dphone { width: 236px; margin: 0 auto; }
+    .dlaptop .scr { height: 230px; }
+    .dlaptop .base { margin: 0 -14px; }
+    .guide { grid-template-columns: minmax(0, 1fr); }
+    .hero .buttons .button { justify-content: flex-start; }
+  }
   @media (max-width: 860px) {
     .hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .hero > div { padding: 20px 0 32px; }
@@ -318,7 +423,7 @@
     <img src="icon.png" alt="ScreenReach logo"><b>ScreenReach</b>
     <nav>
       <button class="menu-open" type="button" aria-expanded="false" aria-controls="menu">Why ScreenReach<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <a href="#how">How it works</a><a href="#safe">Safety</a><a href="#tip" data-tip>Give a tip</a>
+      <a href="#how">How it works</a><a href="#demo">Try it</a><a href="#safe">Safety</a><a href="#tip" data-tip>Give a tip</a>
       <a class="outline" href="#download">Downloads</a>
       <button class="signin" type="button" data-signin hidden><span>Sign in</span></button>
       <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark look">
@@ -340,14 +445,17 @@
   </header>
   <div class="hero">
     <div>
-      <h1><span class="brand">ScreenReach</span>Your laptop, on your phone</h1>
+      <h1><span class="brand">ScreenReach</span>Your laptop, on your phone.<span class="line2">Your phone, in your hands.</span></h1>
       <p><b>ScreenReach</b> is a free remote control app for Android and Windows. See your laptop's screen and use it from your phone, wherever you are. It works the other way round too: your phone, on your laptop. Free, with nothing locked.</p>
       <div class="buttons">
-        <a class="button dark" data-get="android" download>Get it for Android<small>Android 9 or newer</small></a>
-        <a class="button" data-get="windows" download>Get it for Windows<small>Windows 10 or 11</small></a>
+        <a class="button dark" data-get="android" download><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M12 30a16 16 0 0 1 32 0z" fill="currentColor"/><path d="m16 15-4-6m28 6 4-6" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><rect x="12" y="33" width="32" height="14" rx="4" fill="currentColor" opacity=".55"/></svg><span>Get it for Android<small>Android 9 or newer</small></span></a>
+        <a class="button" data-get="windows" download><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 11.5 24 9v17H6zM27 8.6 50 5.5V26H27zM6 29h18v17L6 43.5zM27 29h23v20.5L27 46.4z" fill="currentColor"/></svg><span>Get it for Windows<small>Windows 10 or 11</small></span></a>
       </div>
+      <p class="free">Free · No ads · Every feature included</p>
     </div>
 
+    <figure class="show">
+    <p class="try"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 3v17l4.5-4 3 7 3.500-1.500-3-6.800 6-.4z" fill="#fff" stroke="#0c1a24" stroke-width="1.800" stroke-linejoin="round"/></svg><span data-try>Try it! Move your mouse over the devices.</span></p>
     <svg class="stage" viewBox="0 0 780 590" role="img" aria-label="ScreenReach: a laptop, and a phone in front of it that shows the same screen">
       <defs>
         <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ff9f5a"/><stop offset="1" stop-color="#ffe0a3"/></linearGradient>
@@ -395,10 +503,24 @@
         <circle cx="398" cy="178" r="15" fill="#2d9cdb"/><path d="M391 173h14m-14 5h14m-14 5h14" stroke="#0c1a24" stroke-width="2.400" stroke-linecap="round"/>
       </g>
     </svg>
+    </figure>
   </div>
 </div>
 
 <main>
+  <section class="band why" id="why">
+    <h2>Why ScreenReach?</h2>
+    <p>One small app on your phone and your laptop. No long codes, no settings to learn.</p>
+    <ul class="cards">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#2d9cdb" opacity=".15"/><path d="M15 25l6 6 12-14" fill="none" stroke="#2d9cdb" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Free, with nothing locked</h3><p>Every feature is free. No ads, no trial that runs out.</p></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#2d9cdb" opacity=".15"/><path d="M14 20h18l-5-5M34 28H16l5 5" fill="none" stroke="#2d9cdb" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Both ways</h3><p>Use your laptop from your phone, or show your phone on your laptop's big screen.</p></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#2d9cdb" opacity=".15"/><text x="24" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="#2d9cdb">123</text></svg><h3>Just nine numbers</h3><p>Every device has its own nine numbers. On the same Wi-Fi, it's already in the list.</p></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#2d9cdb" opacity=".15"/><rect x="15" y="22" width="18" height="13" rx="3" fill="#2d9cdb"/><path d="M19 22v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#2d9cdb" stroke-width="3"/></svg><h3>You're always asked first</h3><p>Nobody sees or touches your device until you press Accept.</p></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#2d9cdb" opacity=".15"/><path d="M12 21a17 17 0 0 1 24 0M16 26a11 11 0 0 1 16 0M20 31a5 5 0 0 1 8 0" fill="none" stroke="#2d9cdb" stroke-width="3" stroke-linecap="round"/></svg><h3>Any Wi-Fi</h3><p>At home or far away, from anywhere with internet. The same Wi-Fi is fastest.</p></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#2d9cdb" opacity=".15"/><path d="M14 17h20a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H23l-6 5v-5h-3a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3z" fill="#2d9cdb"/></svg><h3>Chat while you help</h3><p>Send messages during the connection, like in a video call.</p></li>
+    </ul>
+  </section>
+
   <section class="band" id="how">
     <h2>Nine numbers and one tap</h2>
     <ol class="steps">
@@ -417,6 +539,24 @@
     </ol>
   </section>
 
+  <section class="band demo" id="demo">
+    <h2>Try a connection here</h2>
+    <p>Press the buttons on the phone and the laptop below, just like in the real app. Nothing is sent anywhere: it's only an example.</p>
+    <div class="modes" role="tablist" aria-label="Example">
+      <button type="button" role="tab" data-mode="out" aria-selected="true">You connect to someone</button>
+      <button type="button" role="tab" data-mode="in" aria-selected="false">Someone asks to connect to you</button>
+    </div>
+    <div class="rig">
+      <div class="dev dphone"><span class="who" data-who="phone"></span><div class="body"><div class="scr" data-scr="phone" aria-live="polite"></div></div></div>
+      <div class="dev dlaptop"><span class="who" data-who="laptop"></span><div class="body"><div class="scr" data-scr="laptop" aria-live="polite"></div></div><div class="base"></div></div>
+    </div>
+    <div class="guide">
+      <ol data-steps></ol>
+      <button class="restart" type="button" data-restart>Start again</button>
+      <p class="say" data-say></p>
+    </div>
+  </section>
+
   <section class="band uses" id="uses">
     <h2>What you can do with ScreenReach</h2>
     <ul>
@@ -430,14 +570,27 @@
     </ul>
   </section>
 
+  <section class="band real" id="app">
+    <h2>The real app</h2>
+    <p>This is what ScreenReach looks like on a Windows laptop and on an Android phone.</p>
+    <div class="shots">
+      <figure><img src="shot-laptop.png" width="1024" height="661" loading="lazy" alt="ScreenReach on Windows: this laptop's nine numbers on the left, and a box to type another device's numbers at the top"><figcaption>ScreenReach for Windows</figcaption></figure>
+      <figure class="phone"><img src="shot-phone.png" width="1080" height="1080" loading="lazy" alt="ScreenReach on Android: the home screen with a box to type another device's nine numbers"><figcaption>ScreenReach for Android</figcaption></figure>
+    </div>
+  </section>
+
   <section class="band safe" id="safe">
     <div class="bar" aria-hidden="true">My phone sees this screen <i>Stop</i></div>
     <h2>You decide who gets in</h2>
     <ul>
       <li><h3>Nothing before Accept</h3><p>Nobody can see or touch your device until you say yes.</p></li>
-      <li><h3>Encrypted all the way</h3><p>Your screen and your typing can't be read between the two devices.</p></li>
+      <li><h3>Encrypted all the way</h3><p>Your screen and your typing are encrypted from one device to the other. On another Wi-Fi they pass our relay still encrypted, so the relay can't read them either.</p></li>
       <li><h3>Stop is always there</h3><p>While someone is connected you can see it, and end it at once.</p></li>
+      <li><h3>The right device, every time</h3><p>Each device has its own secret key behind its nine numbers. If the device that answers isn't the one you typed, ScreenReach stops.</p></li>
+      <li><h3>Your screen isn't recorded</h3><p>It goes straight to the other device and isn't kept on any server.</p></li>
+      <li><h3>Watching only, if you like</h3><p>Turn control off in Settings, and others can only look, never click or type.</p></li>
     </ul>
+    <p class="more">What we keep, and why, is in our <a href="privacy.html">privacy policy</a>.</p>
   </section>
 
   <section class="band tip" id="tip">
@@ -454,6 +607,18 @@
       <details><summary>Can I control my laptop from my phone?</summary><p>Yes. Put ScreenReach on your Android phone and your Windows laptop, type the laptop's nine numbers on the phone, and press Accept on the laptop. Your finger moves the mouse and you can type with the phone's keyboard.</p></details>
       <details><summary>Does it work on a different Wi-Fi?</summary><p>Yes. It works from anywhere with internet. On the same Wi-Fi it is fastest.</p></details>
       <details><summary>Is it safe?</summary><p>Nobody can see or touch your device until you press Accept, the connection is encrypted, and you can stop at any moment.</p></details>
+      <details><summary>What happens when someone asks to connect?</summary><p>Your device shows who is asking, with their nine numbers, and waits for you. Press Accept to let them see your screen, or Decline, and nothing is shared. You can try it in the example above.</p></details>
+      <details><summary>How do I get help?</summary><p>Ask your question or tell us about a problem on our GitHub page. It's free; you need a GitHub account to write there.</p></details>
+    </div>
+  </section>
+
+  <section class="band help" id="help">
+    <h2>Need help?</h2>
+    <p>Something not working, or an idea for ScreenReach? We read every message.</p>
+    <div class="ways">
+      <a href="https://github.com/screenreach-ghcapps/screenreach-ghcapps.github.io/issues/new" target="_blank" rel="noopener"><b>Ask a question</b><span>Write to us on GitHub. It's free; you need a GitHub account.</span></a>
+      <a href="#faq"><b>Questions people ask</b><span>Quick answers about safety, Wi-Fi and the price.</span></a>
+      <a href="privacy.html"><b>Privacy policy</b><span>What ScreenReach keeps, and why.</span></a>
     </div>
   </section>
 
@@ -474,7 +639,7 @@
     <p class="later">Mac, iPhone and Linux: not yet.</p>
   </section>
 </main>
-<footer class="band"><span>ScreenReach by GHCcreation: free remote control for Android and Windows</span><a href="privacy.html">Privacy</a><a href="#">Back to top</a></footer>
+<footer class="band"><span>ScreenReach by GHCcreation: free remote control for Android and Windows</span><a href="#help">Help</a><a href="privacy.html">Privacy</a><a href="#">Back to top</a></footer>
 
 <!-- Your account: filled in by the sign-in script at the end -->
 <div class="sheet" id="account" hidden>
@@ -501,6 +666,104 @@
     const over = [...screens].reverse().map((s) => point(e.clientX, e.clientY).matrixTransform(s.getScreenCTM().inverse())).find((p) => p.x >= 0 && p.x <= 560 && p.y >= 0 && p.y <= 350);
     if (over) place(over.x, over.y);
   });
+  // The hint above the picture: on a touch screen it's a finger, not a mouse.
+  if (window.matchMedia && matchMedia('(hover: none)').matches) document.querySelector('[data-try]').textContent = 'Try it! Slide your finger across the devices.';
+
+  // "Try a connection here": a phone and a laptop to press on. The phone always asks, the laptop always answers;
+  // the two examples only change who "you" are. Nothing is sent anywhere.
+  const demo = document.getElementById('demo');
+  const scr = { phone: demo.querySelector('[data-scr="phone"]'), laptop: demo.querySelector('[data-scr="laptop"]') };
+  const whoTag = { phone: demo.querySelector('[data-who="phone"]'), laptop: demo.querySelector('[data-who="laptop"]') };
+  const stepsList = demo.querySelector('[data-steps]');
+  const say = demo.querySelector('[data-say]');
+  const arrow = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h9m-4-4 4 4-4 4" fill="none" stroke="#0c1a24" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const picture = (fit) => '<div class="pic"><svg viewBox="0 0 560 350" preserveAspectRatio="xMidYMid ' + fit + '" aria-hidden="true"><use href="#desk" xlink:href="#desk" width="560" height="350"/></svg>' +
+    '<svg class="mouse" viewBox="0 0 20 28" aria-hidden="true"><path d="M1 1v22l5.500-5 3.700 8.300 4-1.800-3.700-8.200 7.500-.5z" fill="#fff" stroke="#0c1a24" stroke-width="1.600" stroke-linejoin="round"/></svg></div>';
+  const examples = {
+    out: {
+      phone: 'My phone', phoneNum: '742 118 503', laptop: 'Sami’s laptop', laptopNum: '216 486 895', tags: { phone: 'You', laptop: 'Sami' }, me: 'phone',
+      steps: ['Type the other device’s nine numbers', 'They see who is asking and press Accept', 'You see their screen. Either of you can stop'],
+      say: {
+        start: 'Tap the box on your phone to type the nine numbers of Sami’s laptop.',
+        typing: 'Typing the nine numbers…',
+        typed: 'Now tap the blue arrow to connect.',
+        asking: 'Sami’s laptop shows who is asking. Be Sami for a moment: press Accept or Decline.',
+        on: 'You see Sami’s laptop and can use it from your phone. Sami can press Stop at any moment, and you can press Disconnect.',
+        no: 'Sami said no, so nothing was shared. That’s how it always works: no Accept, no connection.',
+        ended: 'The connection has ended. Now try the other example: someone asks to connect to you.',
+      },
+    },
+    in: {
+      phone: 'Mona’s phone', phoneNum: '531 207 664', laptop: 'My laptop', laptopNum: '216 486 895', tags: { phone: 'Mona', laptop: 'You' }, me: 'laptop',
+      steps: ['Someone types your nine numbers', 'Your laptop asks you first: Accept or Decline', 'They see your screen. Press Stop to end it'],
+      say: {
+        start: 'Mona wants to help you. Tap the box on Mona’s phone to type your laptop’s nine numbers.',
+        typing: 'Mona types your nine numbers…',
+        typed: 'Tap the blue arrow on Mona’s phone to send the request.',
+        asking: 'Your laptop asks you first and shows who it is. Nothing is shared yet. Press Accept or Decline.',
+        on: 'Mona now sees your screen and can help. The bar at the top shows it. Press Stop whenever you like.',
+        no: 'You said no, so Mona sees nothing. She only gets the message that you declined.',
+        ended: 'You ended it. Mona can’t see your screen any more.',
+      },
+    },
+  };
+  let ex = examples.out;
+  let state = 'start';
+  let typed = '';
+  let typer = 0;
+  const home = (name, num, wifi) => `<div class="t">ScreenReach</div><div class="tile"><div class="lab" style="margin-top:0">This device</div>${name}<div class="num">${num}</div><div class="ok">${wifi ? 'Ready, also from other Wi-Fi' : 'Ready'}</div></div>`;
+  const center = (inner) => `<div class="center">${inner}</div>`;
+  function draw() {
+    const s = state;
+    let phone = home(ex.phone, ex.phoneNum, false) + '<div class="lab">Remote device</div>';
+    if (s === 'start') phone += `<button class="field next" type="button" data-act="type">Enter its address<span class="go">${arrow}</span></button>`;
+    else if (s === 'typing') phone += `<div class="field typed">${typed}<span class="go">${arrow}</span></div>`;
+    else if (s === 'typed') phone += `<button class="field typed" type="button" data-act="ask">${typed}<span class="go on next">${arrow}</span></button>`;
+    else if (s === 'asking') phone = center(`<div class="wait"></div><b>Asking ${ex.laptop}…</b><span class="ok" style="margin:0">Waiting for Accept</span>`);
+    else if (s === 'on') phone = picture('meet') + '<div class="end"><button type="button" data-act="stop">Disconnect</button></div>';
+    else if (s === 'no') phone = center(`<b>${ex.laptop} said no.</b><span>Nothing was shared.</span><button class="again" type="button" data-act="restart">Try again</button>`);
+    else phone = center('<b>Connection ended</b><button class="again" type="button" data-act="restart">Start again</button>');
+    let laptop = home(ex.laptop, ex.laptopNum, true);
+    if (s === 'asking') laptop += center(`<div class="dlg"><b>${ex.phone} wants to connect</b>${ex.phoneNum} wants to see and control this laptop.<div class="pick"><button type="button" data-act="decline">Decline</button><button class="next" type="button" data-act="accept">Accept</button></div></div>`);
+    else if (s === 'on') laptop = picture('slice') + `<div class="sbar">${ex.phone} sees this screen <button class="next" type="button" data-act="stop">Stop</button></div>`;
+    scr.phone.innerHTML = phone;
+    scr.laptop.innerHTML = laptop;
+    ['phone', 'laptop'].forEach((d) => {
+      whoTag[d].textContent = ex.tags[d] + (ex.me === d ? ' (this is you)' : '');
+      whoTag[d].className = 'who' + (ex.me === d ? ' me' : '');
+    });
+    const at = { start: 0, typing: 0, typed: 0, asking: 1, no: 1, on: 2, ended: 3 }[s];
+    stepsList.innerHTML = ex.steps.map((t, i) => `<li class="${i < at ? 'done' : i === at ? 'now' : ''}">${t}</li>`).join('');
+    say.textContent = ex.say[s];
+  }
+  function restart() { clearInterval(typer); state = 'start'; typed = ''; draw(); }
+  demo.addEventListener('click', (e) => {
+    const mode = e.target.closest('[data-mode]');
+    if (mode) {
+      demo.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-selected', String(b === mode)));
+      ex = examples[mode.dataset.mode];
+      restart();
+      return;
+    }
+    if (e.target.closest('[data-restart]')) { restart(); return; }
+    const act = e.target.closest('[data-act]');
+    if (!act) return;
+    const a = act.dataset.act;
+    if (a === 'type' && state === 'start') {
+      state = 'typing'; typed = ''; let i = 0;
+      typer = setInterval(() => {
+        typed = ex.laptopNum.slice(0, ++i);
+        if (i >= ex.laptopNum.length) { clearInterval(typer); state = 'typed'; }
+        draw();
+      }, 90);
+      draw();
+    } else if (a === 'ask' && state === 'typed') { state = 'asking'; draw(); }
+    else if (a === 'accept' && state === 'asking') { state = 'on'; draw(); }
+    else if (a === 'decline' && state === 'asking') { state = 'no'; draw(); }
+    else if (a === 'stop' && state === 'on') { state = 'ended'; draw(); }
+    else if (a === 'restart') restart();
+  });
+  draw();
 
   const root = document.documentElement;
 
@@ -545,7 +808,7 @@
       how: '<b>Windows may say "unknown publisher".</b> Press More info, then Run anyway. The first time, allow it on private networks.',
     },
     android: {
-      file: online ? `${release}ScreenReach.apk` : '../App updates/ScreenReach-1.7.apk',
+      file: online ? `${release}ScreenReach.apk` : '../App updates/ScreenReach-1.7.1.apk',
       label: 'Download for Android', version: 'Version 1.7.1', size: '27 MB', needs: 'Android 9 or newer',
       how: '<b>Open the file when it has downloaded.</b> If Android asks, allow installing apps from your browser. With this version others can see your phone, but not control it; you can still control other devices from it. Had an older ScreenReach from this site? Uninstall it first.',
     },
