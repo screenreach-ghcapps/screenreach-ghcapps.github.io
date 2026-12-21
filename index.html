@@ -50,7 +50,7 @@
       "applicationCategory": "UtilitiesApplication",
       "applicationSubCategory": "Remote desktop",
       "operatingSystem": "Android 9+, Windows 10, Windows 11",
-      "softwareVersion": "1.7.1",
+      "softwareVersion": "1.8",
       "url": "https://screenreach-ghcapps.github.io/",
       "image": "https://screenreach-ghcapps.github.io/icon.png",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -62,10 +62,10 @@
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "Is ScreenReach free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every feature is free, with no ads. You only sign in with your Google account to let others connect to your device." } },
-        { "@type": "Question", "name": "Can I control my laptop from my phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Put ScreenReach on your Android phone and your Windows laptop, type the laptop's nine numbers on the phone, and press Accept on the laptop. Your finger moves the mouse and you can type with the phone's keyboard." } },
+        { "@type": "Question", "name": "Can I control my laptop from my phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Put ScreenReach on your Android phone and your Windows laptop, type the laptop's ten numbers on the phone, and press Accept on the laptop. Your finger moves the mouse and you can type with the phone's keyboard." } },
         { "@type": "Question", "name": "Does it work on a different Wi-Fi?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It works from anywhere with internet. On the same Wi-Fi it is fastest." } },
         { "@type": "Question", "name": "Is it safe?", "acceptedAnswer": { "@type": "Answer", "text": "Nobody can see or touch your device until you press Accept, the connection is encrypted, and you can stop at any moment." } },
-        { "@type": "Question", "name": "What happens when someone asks to connect?", "acceptedAnswer": { "@type": "Answer", "text": "Your device shows who is asking, with their nine numbers, and waits for you. Press Accept to let them see your screen, or Decline, and nothing is shared. You can try it in the example above." } },
+        { "@type": "Question", "name": "What happens when someone asks to connect?", "acceptedAnswer": { "@type": "Answer", "text": "Your device shows who is asking, with their ten numbers, and waits for you. Press Accept to let them see your screen, or Decline, and nothing is shared. You can try it in the example above." } },
         { "@type": "Question", "name": "How do I get help?", "acceptedAnswer": { "@type": "Answer", "text": "Ask your question or tell us about a problem on our GitHub page. It's free; you need a GitHub account to write there." } }
       ]
     }
@@ -330,6 +330,7 @@
   .scr .tile { background: #2a2a2a; border-radius: 16px; padding: 12px 14px; margin-top: 8px; }
   .dlaptop .scr .tile { background: #182833; max-width: 260px; }
   .scr .num { color: #4bb3ee; font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dphone .scr .num { font-size: 19px; } /* ten numbers fit the small phone */
   .scr .ok { color: #9aa7b0; }
   .scr .ok::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #53c27c; margin-right: 6px; }
   .scr .field { display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 6px 6px 6px 14px; border-radius: 14px; background: #2a2a2a; color: #9aa7b0; font-size: 15px; font-variant-numeric: tabular-nums; cursor: pointer; border: 0; width: 100%; font-family: inherit; text-align: left; }
@@ -514,7 +515,7 @@
     <ul class="cards">
       <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#2d9cdb" opacity=".15"/><path d="M15 25l6 6 12-14" fill="none" stroke="#2d9cdb" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Free, with nothing locked</h3><p>Every feature is free. No ads, no trial that runs out.</p></li>
       <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#2d9cdb" opacity=".15"/><path d="M14 20h18l-5-5M34 28H16l5 5" fill="none" stroke="#2d9cdb" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Both ways</h3><p>Use your laptop from your phone, or show your phone on your laptop's big screen.</p></li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#2d9cdb" opacity=".15"/><text x="24" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="#2d9cdb">123</text></svg><h3>Just nine numbers</h3><p>Every device has its own nine numbers. On the same Wi-Fi, it's already in the list.</p></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#2d9cdb" opacity=".15"/><text x="24" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="#2d9cdb">123</text></svg><h3>Just ten numbers</h3><p>Every device has its own ten numbers. On the same Wi-Fi, it's already in the list.</p></li>
       <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#2d9cdb" opacity=".15"/><rect x="15" y="22" width="18" height="13" rx="3" fill="#2d9cdb"/><path d="M19 22v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#2d9cdb" stroke-width="3"/></svg><h3>You're always asked first</h3><p>Nobody sees or touches your device until you press Accept.</p></li>
       <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#2d9cdb" opacity=".15"/><path d="M12 21a17 17 0 0 1 24 0M16 26a11 11 0 0 1 16 0M20 31a5 5 0 0 1 8 0" fill="none" stroke="#2d9cdb" stroke-width="3" stroke-linecap="round"/></svg><h3>Any Wi-Fi</h3><p>At home or far away, from anywhere with internet. The same Wi-Fi is fastest.</p></li>
       <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#2d9cdb" opacity=".15"/><path d="M14 17h20a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H23l-6 5v-5h-3a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3z" fill="#2d9cdb"/></svg><h3>Chat while you help</h3><p>Send messages during the connection, like in a video call.</p></li>
@@ -522,14 +523,14 @@
   </section>
 
   <section class="band" id="how">
-    <h2>Nine numbers and one tap</h2>
+    <h2>Ten numbers and one tap</h2>
     <ol class="steps">
       <li>
-        <div class="shot" aria-hidden="true"><div class="ui">This device<strong>216 486 895</strong><span>Ready. You're always asked first</span></div></div>
-        <div><h3>Open it on both</h3><p>Each device has its own nine numbers. To let others in, sign in with Google: nothing to fill in.</p></div>
+        <div class="shot" aria-hidden="true"><div class="ui">This device<strong>9 216 486 895</strong><span>Ready. You're always asked first</span></div></div>
+        <div><h3>Open it on both</h3><p>Each device has its own ten numbers. To let others in, sign in with Google: nothing to fill in.</p></div>
       </li>
       <li>
-        <div class="shot" aria-hidden="true"><div class="ui box">216 486 895<svg viewBox="0 0 50 50"><rect width="50" height="50" rx="15" fill="#2d9cdb"/><path d="M15 25h19m-8-8 8 8-8 8" fill="none" stroke="#0c1a24" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="shot" aria-hidden="true"><div class="ui box">9 216 486 895<svg viewBox="0 0 50 50"><rect width="50" height="50" rx="15" fill="#2d9cdb"/><path d="M15 25h19m-8-8 8 8-8 8" fill="none" stroke="#0c1a24" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
         <div><h3>Type the numbers</h3><p>On the same Wi-Fi you can skip this: the other device is already in the list.</p></div>
       </li>
       <li>
@@ -561,11 +562,11 @@
     <h2>What you can do with ScreenReach</h2>
     <ul>
       <li><h3>Show your phone on the laptop</h3><p>Open the phone on your laptop's big screen to show photos or get help, and chat while you do.</p></li>
-      <li><h3>Use your laptop from the sofa</h3><p>Your finger moves the mouse. Pinch to zoom in on small text.</p></li>
+      <li><h3>Use your laptop from the sofa</h3><p>Your finger moves the mouse. Pinch to zoom in on small text. Tap a box you can type in and the phone's keyboard opens by itself.</p></li>
       <li><h3>Move copied text across</h3><p>Copy on one device and paste on the other.</p></li>
       <li><h3>Keep going on slow internet</h3><p>Choose Fast, Normal or Sharp, whichever suits your connection.</p></li>
       <li><h3>Help someone far away</h3><p>They press Accept, and you see their screen from home, even on another Wi-Fi.</p></li>
-      <li><h3>From another Wi-Fi too</h3><p>Type the nine numbers from anywhere with internet. Same Wi-Fi is fastest.</p></li>
+      <li><h3>From another Wi-Fi too</h3><p>Type the ten numbers from anywhere with internet. Same Wi-Fi is fastest.</p></li>
       <li><h3>Chat while you share</h3><p>Send messages to each other during the connection, like in a video call.</p></li>
     </ul>
   </section>
@@ -574,8 +575,8 @@
     <h2>The real app</h2>
     <p>This is what ScreenReach looks like on a Windows laptop and on an Android phone.</p>
     <div class="shots">
-      <figure><img src="shot-laptop.png" width="1024" height="661" loading="lazy" alt="ScreenReach on Windows: this laptop's nine numbers on the left, and a box to type another device's numbers at the top"><figcaption>ScreenReach for Windows</figcaption></figure>
-      <figure class="phone"><img src="shot-phone.png" width="1080" height="1080" loading="lazy" alt="ScreenReach on Android: the home screen with a box to type another device's nine numbers"><figcaption>ScreenReach for Android</figcaption></figure>
+      <figure><img src="shot-laptop.png" width="1024" height="661" loading="lazy" alt="ScreenReach on Windows: this laptop's numbers on the left, and a box to type another device's numbers at the top"><figcaption>ScreenReach for Windows</figcaption></figure>
+      <figure class="phone"><img src="shot-phone.png" width="1080" height="1080" loading="lazy" alt="ScreenReach on Android: the home screen with a box to type another device's numbers"><figcaption>ScreenReach for Android</figcaption></figure>
     </div>
   </section>
 
@@ -586,7 +587,7 @@
       <li><h3>Nothing before Accept</h3><p>Nobody can see or touch your device until you say yes.</p></li>
       <li><h3>Encrypted all the way</h3><p>Your screen and your typing are encrypted from one device to the other. On another Wi-Fi they pass our relay still encrypted, so the relay can't read them either.</p></li>
       <li><h3>Stop is always there</h3><p>While someone is connected you can see it, and end it at once.</p></li>
-      <li><h3>The right device, every time</h3><p>Each device has its own secret key behind its nine numbers. If the device that answers isn't the one you typed, ScreenReach stops.</p></li>
+      <li><h3>The right device, every time</h3><p>Each device has its own secret key behind its ten numbers. If the device that answers isn't the one you typed, ScreenReach stops.</p></li>
       <li><h3>Your screen isn't recorded</h3><p>It goes straight to the other device and isn't kept on any server.</p></li>
       <li><h3>Watching only, if you like</h3><p>Turn control off in Settings, and others can only look, never click or type.</p></li>
     </ul>
@@ -604,10 +605,10 @@
     <h2>Questions people ask</h2>
     <div class="qs">
       <details><summary>Is ScreenReach free?</summary><p>Yes. Every feature is free, with no ads. You only sign in with your Google account to let others connect to your device.</p></details>
-      <details><summary>Can I control my laptop from my phone?</summary><p>Yes. Put ScreenReach on your Android phone and your Windows laptop, type the laptop's nine numbers on the phone, and press Accept on the laptop. Your finger moves the mouse and you can type with the phone's keyboard.</p></details>
+      <details><summary>Can I control my laptop from my phone?</summary><p>Yes. Put ScreenReach on your Android phone and your Windows laptop, type the laptop's ten numbers on the phone, and press Accept on the laptop. Your finger moves the mouse and you can type with the phone's keyboard.</p></details>
       <details><summary>Does it work on a different Wi-Fi?</summary><p>Yes. It works from anywhere with internet. On the same Wi-Fi it is fastest.</p></details>
       <details><summary>Is it safe?</summary><p>Nobody can see or touch your device until you press Accept, the connection is encrypted, and you can stop at any moment.</p></details>
-      <details><summary>What happens when someone asks to connect?</summary><p>Your device shows who is asking, with their nine numbers, and waits for you. Press Accept to let them see your screen, or Decline, and nothing is shared. You can try it in the example above.</p></details>
+      <details><summary>What happens when someone asks to connect?</summary><p>Your device shows who is asking, with their ten numbers, and waits for you. Press Accept to let them see your screen, or Decline, and nothing is shared. You can try it in the example above.</p></details>
       <details><summary>How do I get help?</summary><p>Ask your question or tell us about a problem on our GitHub page. It's free; you need a GitHub account to write there.</p></details>
     </div>
   </section>
@@ -681,11 +682,11 @@
     '<svg class="mouse" viewBox="0 0 20 28" aria-hidden="true"><path d="M1 1v22l5.500-5 3.700 8.300 4-1.800-3.700-8.200 7.500-.5z" fill="#fff" stroke="#0c1a24" stroke-width="1.600" stroke-linejoin="round"/></svg></div>';
   const examples = {
     out: {
-      phone: 'My phone', phoneNum: '742 118 503', laptop: 'Sami’s laptop', laptopNum: '216 486 895', tags: { phone: 'You', laptop: 'Sami' }, me: 'phone',
-      steps: ['Type the other device’s nine numbers', 'They see who is asking and press Accept', 'You see their screen. Either of you can stop'],
+      phone: 'My phone', phoneNum: '4 742 118 503', laptop: 'Sami’s laptop', laptopNum: '9 216 486 895', tags: { phone: 'You', laptop: 'Sami' }, me: 'phone',
+      steps: ['Type the other device’s ten numbers', 'They see who is asking and press Accept', 'You see their screen. Either of you can stop'],
       say: {
-        start: 'Tap the box on your phone to type the nine numbers of Sami’s laptop.',
-        typing: 'Typing the nine numbers…',
+        start: 'Tap the box on your phone to type the ten numbers of Sami’s laptop.',
+        typing: 'Typing the ten numbers…',
         typed: 'Now tap the blue arrow to connect.',
         asking: 'Sami’s laptop shows who is asking. Be Sami for a moment: press Accept or Decline.',
         on: 'You see Sami’s laptop and can use it from your phone. Sami can press Stop at any moment, and you can press Disconnect.',
@@ -694,11 +695,11 @@
       },
     },
     in: {
-      phone: 'Mona’s phone', phoneNum: '531 207 664', laptop: 'My laptop', laptopNum: '216 486 895', tags: { phone: 'Mona', laptop: 'You' }, me: 'laptop',
-      steps: ['Someone types your nine numbers', 'Your laptop asks you first: Accept or Decline', 'They see your screen. Press Stop to end it'],
+      phone: 'Mona’s phone', phoneNum: '7 531 207 664', laptop: 'My laptop', laptopNum: '9 216 486 895', tags: { phone: 'Mona', laptop: 'You' }, me: 'laptop',
+      steps: ['Someone types your ten numbers', 'Your laptop asks you first: Accept or Decline', 'They see your screen. Press Stop to end it'],
       say: {
-        start: 'Mona wants to help you. Tap the box on Mona’s phone to type your laptop’s nine numbers.',
-        typing: 'Mona types your nine numbers…',
+        start: 'Mona wants to help you. Tap the box on Mona’s phone to type your laptop’s ten numbers.',
+        typing: 'Mona types your ten numbers…',
         typed: 'Tap the blue arrow on Mona’s phone to send the request.',
         asking: 'Your laptop asks you first and shows who it is. Nothing is shared yet. Press Accept or Decline.',
         on: 'Mona now sees your screen and can help. The bar at the top shows it. Press Stop whenever you like.',
@@ -803,13 +804,13 @@
   const release = 'https://github.com/screenreach-ghcapps/screenreach-ghcapps.github.io/releases/latest/download/';
   const apps = {
     windows: {
-      file: online ? `${release}ScreenReach-Windows.exe` : '../App updates/ScreenReach-Laptop-1.7.1.exe',
-      label: 'Download for Windows', version: 'Version 1.7.1', size: '108 MB', needs: 'Windows 10 or 11',
+      file: online ? `${release}ScreenReach-Windows.exe` : '../App updates/ScreenReach-Laptop-1.8.exe',
+      label: 'Download for Windows', version: 'Version 1.8', size: '108 MB', needs: 'Windows 10 or 11',
       how: '<b>Windows may say "unknown publisher".</b> Press More info, then Run anyway. The first time, allow it on private networks.',
     },
     android: {
-      file: online ? `${release}ScreenReach.apk` : '../App updates/ScreenReach-1.7.1.apk',
-      label: 'Download for Android', version: 'Version 1.7.1', size: '27 MB', needs: 'Android 9 or newer',
+      file: online ? `${release}ScreenReach.apk` : '../App updates/ScreenReach-1.8.apk',
+      label: 'Download for Android', version: 'Version 1.8', size: '27 MB', needs: 'Android 9 or newer',
       how: '<b>Open the file when it has downloaded.</b> If Android asks, allow installing apps from your browser. With this version others can see your phone, but not control it; you can still control other devices from it. Had an older ScreenReach from this site? Uninstall it first.',
     },
   };
